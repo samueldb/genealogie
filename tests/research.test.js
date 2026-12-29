@@ -125,3 +125,59 @@ test('GitHub journal route writes only the journal, preserves cases and rejects 
   assert.equal((await save({entry:entry('case-a','Stale'),expectedRevision:0})).status,409);
   assert.equal(writes.length,2);
 });
+
+test('reading view keeps one-sided relationships and reveals isolated search results', async () => {
+  const { layoutPopulation } = await modules;
+  const data = [person('a', {children: ['b']}), person('b'), person('c'), person('d')];
+  const visible = (source, selectedId) => layoutPopulation(source, {includeIsolated: false, selectedId});
+  const tree = visible(data, 'a');
+  assert.equal(tree.isolatedCount, 2);
+  assert.deepEqual(tree.nodes.map(n => n.id).sort(), ['a', 'b']);
+  assert.deepEqual(visible(data, 'd').nodes.map(n => n.id).sort(), ['a', 'b', 'd']);
+  assert.equal(visible(data.slice(2), 'c').nodes.length, 2);
+  assert.equal(layoutPopulation(data).nodes.length, 4);
+});
+
+test('wide generations stay aligned and siblings stay together regardless of birth order', async () => {
+  const { layoutPopulation, familyConnectors } = await modules;
+  const data = [person('A', {spouses: ['B']}), person('B'), person('C', {spouses: ['D']}), person('D')];
+  for (let i = 0; i < 24; i++) {
+    const child = person(String(i), i % 2 ? {father: 'A', mother: 'B'} : {father: 'C', mother: 'D'});
+    child.data.birthday = String(1900 + i);
+    data.push(child);
+  }
+  const graph = layoutPopulation(data);
+  const children = graph.nodes.filter(n => n.person.rels.father).sort((a, b) => a.x - b.x);
+  assert.equal(new Set(children.map(n => n.y)).size, 1);
+  assert.equal(new Set(children.slice(0, 12).map(n => n.person.rels.father)).size, 1);
+  assert.equal(familyConnectors(graph).filter(e => e.ids.length === 3).length, 24);
+});
+
+test('remarriages use separate junctions and co-parents do not imply marriage', async () => {
+  const { layoutPopulation, familyConnectors } = await modules;
+  const graph = layoutPopulation([person('b', {spouses: ['a','c']}), person('a'), person('c'),
+    person('d', {father:'b', mother:'a'}), person('e', {father:'b', mother:'c'}),
+    person('f', {father:'a', mother:'c'})]);
+  const x = id => graph.nodes.find(n => n.id === id).x;
+  assert.equal((x('a') + x('c')) / 2, x('b'));
+  const paths = familyConnectors(graph).filter(e => e.type === 'parent');
+  assert.equal(paths.filter(e => e.ids.includes('f')).length, 2);
+  assert.equal(new Set(paths.filter(e => e.ids.length === 3).map(e => e.path.split('V')[0])).size, 2);
+});
+
+test('Montfort keeps every generation aligned, every couple adjacent and all cards separate', async () => {
+  const { layoutPopulation, familyConnectors } = await modules;
+  const data = JSON.parse(await fs.readFile(path.join(ROOT, 'site/data/montfort.json')));
+  const graph = layoutPopulation(data);
+  const cards = new Map(graph.nodes.map(n => [n.id, n]));
+  const paths = familyConnectors(graph);
+  for (const {source, target, type} of graph.edges) {
+    const a = cards.get(source), b = cards.get(target);
+    assert.equal(b.y - a.y, type === 'spouse' ? 0 : 150);
+    if (type === 'spouse') assert(Math.abs(a.x - b.x) < 218);
+    assert(paths.some(p => p.type === type && p.ids.includes(source) && p.ids.includes(target)));
+  }
+  for (const [i, a] of graph.nodes.entries()) {
+    assert(!graph.nodes.slice(i + 1).some(b => Math.abs(a.x - b.x) < 192 && Math.abs(a.y - b.y) < 72));
+  }
+});
