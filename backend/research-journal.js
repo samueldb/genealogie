@@ -22,7 +22,7 @@ function updateJournal(current, payload) {
     id: input.id, title: input.title.trim(), kind: input.kind, people: [...new Set(input.people)],
     status: input.status, note: input.note, revision: (previous?.revision || 0) + 1, updated_at: new Date().toISOString(), history
   };
-  return {journal: {version: 1, revision: (current.revision || 0) + 1, entries: [...current.entries.filter(item => item.id !== entry.id), entry]}, entry};
+  return {journal: {...current, revision: (current.revision || 0) + 1, entries: [...current.entries.filter(item => item.id !== entry.id), entry]}, entry};
 }
 
 module.exports = { JOURNAL_PATH, updateJournal };

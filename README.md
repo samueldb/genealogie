@@ -49,6 +49,14 @@ Les deux sources restent séparées même lorsque leur contenu est identique. Le
 
 Les portraits intégrés directement dans le JSON restent intégrés. Les portraits originaux non référencés par le site sont conservés dans `docs/sources/portraits/`. Les avatars par défaut du site se trouvent dans `site/assets/images/`.
 
+### Corriger les fiches depuis l’atelier
+
+Dans un dossier, choisir **Comparer et corriger** sur une personne. Comparer les deux arbres et, si elle existe, la proposition issue de la recherche. Renseigner la valeur retenue, les arbres à modifier pour chaque champ, la source et le motif. Relire le récapitulatif avant de confirmer. La confirmation écrit directement dans les fichiers des arbres sélectionnés. L’historique permet d’annuler une correction si les valeurs concernées n’ont pas changé depuis.
+
+La correction concerne une seule personne. Une date de mariage ne modifie pas le conjoint et une adresse ne recalcule pas les coordonnées. Les mentions NMD provisoires restent en lecture seule. Pour un dossier de date, une correction conforme à une proposition résout automatiquement le dossier si les deux arbres concordent. Un seul arbre corrigé laisse le dossier partiellement résolu dans les questions ouvertes. Une annulation recalcule ce statut. Les décisions manuelles de clôture restent prioritaires. Les identités et filiations exigent toujours une décision manuelle. Relancer la compilation locale de Montfort pour actualiser la compilation Montfort après une correction.
+
+Les anciennes et nouvelles valeurs, la source et le motif figurent dans `site/data/research-notes.json`. Ce fichier est accessible aux visiteurs une fois publié. Éviter les renseignements confidentiels.
+
 ## Déploiement GitHub Pages
 
 - `.github/workflows/deploy.yml` : un push sur `master` publie le contenu de `site/` à la racine de la branche `gh-pages` et conserve le sous-dossier `preview-site/` existant.

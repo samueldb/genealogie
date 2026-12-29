@@ -106,6 +106,7 @@ test('GitHub saves use only the relocated source path with legacy Render setting
       if (name === '@octokit/rest') return { Octokit };
       if (name === 'dotenv') return { config() {} };
       if (name === './data-sources') return require('../backend/data-sources');
+      if (name === './research-corrections') return require('../backend/research-corrections');
       if (name === './research-journal') return require('../backend/research-journal');
       return require(name);
     }

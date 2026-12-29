@@ -116,7 +116,7 @@ test('GitHub journal route writes only the journal, preserves cases and rejects 
   vm.runInNewContext(code,{
     __dirname:path.join(ROOT,'backend'),Buffer,console,
     process:{env:{GITHUB_TOKEN:'test',GITHUB_OWNER:'test',GITHUB_REPO:'test'}},
-    require(name){if(name==='express')return express;if(name==='@octokit/rest')return {Octokit};if(name==='dotenv')return {config(){}};if(name==='./data-sources')return require('../backend/data-sources');if(name==='./research-journal')return require('../backend/research-journal');return require(name);}
+    require(name){if(name==='express')return express;if(name==='@octokit/rest')return {Octokit};if(name==='dotenv')return {config(){}};if(name==='./data-sources')return require('../backend/data-sources');if(name==='./research-corrections')return require('../backend/research-corrections');if(name==='./research-journal')return require('../backend/research-journal');return require(name);}
   });
   const save = async payload => {let status=200,result;await handlers.get('/api/research-notes')({body:payload},{status(value){status=value;return this;},json(value){result=value;}});return {status,result};};
   assert.equal((await save({entry:entry('case-a'),expectedRevision:0})).status,200);
@@ -180,4 +180,64 @@ test('Montfort keeps every generation aligned, every couple adjacent and all car
   for (const [i, a] of graph.nodes.entries()) {
     assert(!graph.nodes.slice(i + 1).some(b => Math.abs(a.x - b.x) < 192 && Math.abs(a.y - b.y) < 72));
   }
+});
+
+test('a journal cannot redirect evidence to another person', async () => {
+  const { effectiveCases, createResearchStore } = await modules;
+  const seed = [{id: 'web-theophile', kind: 'date', people: ['8'], suggestions: [{field: 'birthday', value: '1917'}]}];
+  const imported = {...entry('web-theophile'), people: ['9']};
+  const journal = {...blank(), entries: [imported]};
+  const [record] = effectiveCases(seed, journal);
+  assert.deepEqual(record.people, ['8']);
+  assert.equal(record.note, '');
+  await assert.rejects(createResearchStore({seed}).importJournal(journal), /mêmes personnes/);
+});
+
+test('date suggestions belong to an identified source and a single person', async () => {
+  const {cases} = JSON.parse(await fs.readFile(path.join(ROOT, 'site/data/research-cases.json')));
+  const choices = cases.filter(item => item.suggestions?.length);
+  assert(choices.length > 0);
+  for (const item of choices) {
+    assert.equal(item.people.length, 1);
+    for (const suggestion of item.suggestions) {
+      assert(item.sources[suggestion.sourceIndex]?.title);
+      assert(['birthday', 'lastday', 'weddingday'].includes(suggestion.field));
+      assert.match(suggestion.value, /^\d{4}(-\d\d-\d\d)?$/);
+    }
+  }
+  assert(!cases.find(item => item.id === 'web-regis').suggestions);
+});
+
+test('date corrections follow the two live trees and reopen on undo without changing the evidence', async () => {
+  const { effectiveCases, OPEN_STATUSES } = await modules;
+  const seed = [{ ...entry('date'), status: 'a_etudier', suggestions: [{field: 'lastday', value: '2014-11-14'}] }];
+  const change = {id: 'c1', caseId: 'date', personId: '77', changes: [{field: 'lastday', value: '14/11/2014', targets: ['principal']}]};
+  const journal = {...blank(), corrections: [change]};
+  const trees = {principal: new Map([['77', {lastday: '14/11/2014'}]]), racine: new Map()};
+  const current = () => effectiveCases(seed, journal, trees)[0];
+  assert.equal(current().status, 'partiel');
+  assert(OPEN_STATUSES.has(current().status));
+  trees.racine.set('77', {lastday: '2014-11-14T00:00:10.000Z'});
+  assert.equal(current().status, 'resolu');
+  assert(!OPEN_STATUSES.has(current().status));
+  trees.racine.get('77').lastday = '2015';
+  assert.equal(current().status, 'partiel');
+  journal.corrections.push({...change, id: 'c2', undoId: 'c1'});
+  assert.equal(current().status, 'a_etudier');
+  assert.equal(current().correctionHistory.length, 2);
+  assert.equal(seed[0].title, 'Doute sur la date');
+});
+
+test('automatic resolution requires the right case, person, field and proposal and respects manual closure', async () => {
+  const { effectiveCases } = await modules;
+  const seed = {id: 'date', kind: 'date', people: ['77'], suggestions: [{field: 'birthday', value: '1917'}]};
+  const change = {caseId: 'date', personId: '77', id: 'c', changes: [{field: 'birthday', value: '1917', targets: ['principal','racine']}]};
+  const tree = new Map([['77', {birthday: '1917'}]]);
+  const status = (item, correction, entries = []) => effectiveCases([item], {entries, corrections: [correction]}, {principal: tree, racine: tree})[0].status;
+  assert.equal(status(seed, change), 'resolu');
+  for (const kind of ['identity', 'parentage']) assert.equal(status({...seed, kind}, change), 'a_etudier');
+  for (const patch of [{caseId: 'other'}, {personId: '78'}, {changes: [{field: 'birthday', value: '1918'}]}, {changes: [{field: 'lastday', value: '1917'}]}]) {
+    assert.equal(status(seed, {...change, ...patch}), 'a_etudier');
+  }
+  assert.equal(status(seed, change, [{...entry('date'), status: 'ecarte'}]), 'ecarte');
 });

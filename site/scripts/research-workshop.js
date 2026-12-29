@@ -1,4 +1,5 @@
 import { loadResearchStore, RESEARCH_STATUSES, OPEN_STATUSES } from "./research-state.js"
+import { comparePerson } from "./research-corrections.js"
 import { setupGlobalTree } from "./global-tree.js"
 import { personName, lifeDates, normalizeSearch } from "./people.js"
 
@@ -8,6 +9,10 @@ const element = (tag, text, className) => {
   if (className) node.className = className
   return node
 }
+const statusLabel = status => status === "partiel" ? "Partiellement résolu" : RESEARCH_STATUSES[status]
+const dateLabels = {birthday: "Naissance", weddingday: "Mariage", lastday: "Décès"}
+const matchLabel = match => `${dateLabels[match.field]} le ${match.value.split("-").reverse().join("/")} · ${match.targets.map(t => t === "principal" ? "Arbre DB" : "Généalogie Montfortaine").join(" et ")}`
+const caseTitle = item => item.matches ? item.matches.map(matchLabel).join(" · ") : item.title
 const params = new URLSearchParams(location.search)
 let activeId = params.get("case"), selectedPerson = params.get("person") || "31", dirty = false
 const status = document.getElementById("WorkshopStatus")
@@ -16,6 +21,16 @@ try {
   const [store, response] = await Promise.all([loadResearchStore(), fetch(source === "racine" ? "data/racine.json" : "data/montfort.json", {cache: "no-store"})])
   if (!response.ok) throw new Error("La population de travail n’a pas pu être chargée")
   const dataset = await response.json()
+  // Compiled evidence stays fixed, but show live DB values after a correction.
+  if (source === "montfort") {
+    const db = await fetch("data/principal.json", {cache: "no-store"})
+    if (db.ok) {
+      const current = new Map((await db.json()).map(p => [String(p.id), p.data]))
+      for (const person of dataset) {
+        if (person.study?.reference && current.has(String(person.id))) person.data = current.get(String(person.id))
+      }
+    }
+  }
   if (source === "racine") for (const person of dataset) {
     person.id = `racine:${person.id}`
     for (const [key, relation] of Object.entries(person.rels || {})) person.rels[key] = Array.isArray(relation) ? relation.map(id => `racine:${id}`) : `racine:${relation}`
@@ -32,7 +47,7 @@ try {
     for (const name of ["person", "other"]) document.querySelector(`#NewCaseForm [name="${name}"]`).append(option.cloneNode(true))
   }
   if (params.has("person")) filter.value = selectedPerson
-  if (activeId) {stateFilter.value = "all"; filter.value = ""}
+  if (activeId) filter.value = ""
   const graph = setupGlobalTree({workshop: true, container: document.getElementById("WorkshopGraph"), getData: () => dataset, getSelectedId: () => selectedPerson, getCases: casesForSource, onSelect: id => {
     selectedPerson = String(id)
     graph.update()
@@ -43,7 +58,7 @@ try {
   function storageStatus() {
     const state = store.status()
     status.classList.toggle("has-error", Boolean(state.error || (!state.persistent && state.pending)))
-    status.textContent = state.error || (state.saving ? "Enregistrement du journal…" : state.pending ? state.persistent ? `${state.pending} note(s) conservée(s) dans ce navigateur, en attente de sauvegarde dans le dépôt.` : "Journal conservé dans ce navigateur. Exportez-le pour le sauvegarder ou le transmettre." : "Journal enregistré. Les données et filiations d’Arbre DB restent conservées.")
+    status.textContent = state.error || (state.saving ? "Enregistrement du journal…" : state.pending ? state.persistent ? `${state.pending} note(s) conservée(s) dans ce navigateur, en attente de sauvegarde dans le dépôt.` : "Journal conservé dans ce navigateur. Exportez-le pour le sauvegarder ou le transmettre." : "Journal à jour. Pour modifier une fiche, ouvrez un dossier puis choisissez « Comparer et corriger ».")
   }
   function choose(id) {
     if (dirty && !window.confirm("La note en cours n’est pas enregistrée. Quitter ce dossier ?")) return
@@ -52,6 +67,7 @@ try {
     if (item?.people.some(id => people.has(id))) selectedPerson = item.people.find(id => people.has(id))
     const url = new URL(location.href); url.searchParams.set("case", id); url.searchParams.set("person", selectedPerson); history.replaceState(null, "", url)
     renderEditor(); renderList(); graph.update({center: true})
+    if (matchMedia("(max-width: 850px)").matches) editor.scrollIntoView({block: "start"})
   }
   function renderList() {
     const tokens = normalizeSearch(search.value).split(/\s+/).filter(Boolean)
@@ -63,7 +79,7 @@ try {
     for (const item of cases) {
       const button = element("button", "", `case-item${item.id === activeId ? " is-active" : ""}`)
       button.type = "button"; button.dataset.caseId = item.id
-      button.append(element("span", RESEARCH_STATUSES[item.status], `case-state${OPEN_STATUSES.has(item.status) ? "" : " closed"}`), element("strong", item.title), element("small", item.people.map(id => people.has(id) ? personName(people.get(id)) : `#${id}`).join(" · ")))
+      button.append(element("span", statusLabel(item.status), `case-state${OPEN_STATUSES.has(item.status) ? "" : " closed"}`), element("strong", caseTitle(item)), element("small", item.people.map(id => people.has(id) ? personName(people.get(id)) : `#${id}`).join(" · ")))
       button.addEventListener("click", () => choose(item.id)); list.append(button)
     }
     if (!cases.length) list.append(element("p", "Aucun dossier pour ces filtres. Vous pouvez ouvrir un nouveau dossier.", "workshop-empty"))
@@ -73,13 +89,44 @@ try {
     const item = casesForSource().find(item => item.id === activeId)
     editor.replaceChildren()
     if (!item) {editor.append(element("h2", "Un journal pour chaque doute"), element("p", "Sélectionnez un dossier, ou créez une note sur une personne et proposez une fiche à comparer.")); return}
-    editor.append(element("span", RESEARCH_STATUSES[item.status], "case-state"), element("h2", item.title))
+    editor.append(element("span", statusLabel(item.status), "case-state"), element("h2", caseTitle(item)))
     const cards = element("div", "", "case-people")
     for (const id of item.people) {
       const person = people.get(id), card = element("article", "", "case-person")
       card.append(element("strong", person ? personName(person) : `Fiche #${id}`))
       if (person) {
-        card.append(element("p", lifeDates(person)), element("p", `ID ${id} · ${person.study?.reference ? "Arbre DB" : person.study ? "Mention NMD provisoire" : "Arbre DB"}`))
+        const provisional = person.study && !person.study.reference
+        const summary = element("p", lifeDates(person))
+        const origin = provisional ? "Mention NMD · lecture seule" : source === "racine" ? "Généalogie Montfortaine" : "Arbre DB"
+        card.append(summary, element("p", `ID ${id} · ${origin}`))
+        if (!provisional) {
+          const compare = element("button", "Comparer et corriger", "compare-action")
+          compare.type = "button"
+          compare.addEventListener("click", () => comparePerson(item, person, result => {
+            const data = source === "racine" ? result.racine : result.principal
+            if (data) {
+              Object.assign(person.data, data)
+              card.querySelector("strong").textContent = personName(person)
+              summary.textContent = lifeDates(person)
+              for (const select of [filter, ...document.querySelectorAll("#NewCaseForm select")]) {
+                const option = Array.from(select.options).find(o => o.value === id)
+                if (option) option.textContent = `${personName(person)} · ${lifeDates(person)} · #${id}`
+              }
+            }
+            const form = editor.querySelector("form")
+            const draft = dirty && form ? {note: form.elements.note.value, decision: form.elements.status.value} : null
+            store.recordCorrection(result)
+            renderEditor()
+            if (draft) {
+              const next = editor.querySelector("form")
+              next.elements.note.value = draft.note
+              if (draft.decision !== "auto" && draft.decision !== item.status) next.elements.status.value = draft.decision
+              next.querySelector(".case-saving").textContent = "Note non enregistrée"
+            }
+            return statusLabel(casesForSource().find(c => c.id === item.id).status)
+          }))
+          card.append(compare)
+        }
         if (person.study?.parents_transcribed) card.append(element("p", `Parents cités : ${Object.values(person.study.parents_transcribed).filter(Boolean).join(" / ")}`))
         else {
           for (const role of ["father", "mother"]) {const relative = people.get(String(person.rels?.[role])); if (relative) card.append(element("p", `${role === "father" ? "Père" : "Mère"} : ${personName(relative)}`))}
@@ -91,7 +138,17 @@ try {
     }
     editor.append(cards)
     const evidence = element("div", "", "case-evidence")
-    evidence.append(element("p", item.detail), element("p", item.action || "Noter les pièces consultées et la justification de votre décision.")); editor.append(evidence)
+    evidence.append(element("p", item.detail), element("p", item.action || "Noter les pièces consultées et la justification de votre décision."))
+    if (item.correctionHistory) {
+      const history = element("details", "", "case-history")
+      history.append(element("summary", "Anomalie initiale et historique des corrections"), element("strong", item.title), evidence)
+      for (const change of item.correctionHistory) {
+        history.append(element("p", [new Date(change.updated_at).toLocaleString("fr-FR"), change.reason, change.source].join(" · ")))
+      }
+      if (item.matches) editor.append(element("p", item.status === "resolu" ? "Résolution automatique · La date retenue figure dans les deux arbres." : "Correction partielle · Les deux arbres ne reprennent pas encore toutes les dates retenues.", "case-evidence"))
+      else if (OPEN_STATUSES.has(item.status)) editor.append(evidence.cloneNode(true))
+      editor.append(history)
+    } else editor.append(evidence)
     const sources = element("div", "", "case-sources")
     for (const source of item.sources || []) {
       const block = element("div", "", "case-source")
@@ -111,7 +168,7 @@ try {
         const button = element("button", title); button.type = "button"
         button.addEventListener("click", async () => {
           const form = editor.querySelector("form")
-          await store.resolveConflict(item.id, keepLocal, form ? {note: form.elements.note.value, status: form.elements.status.value} : null)
+          await store.resolveConflict(item.id, keepLocal, form ? {note: form.elements.note.value, status: form.elements.status.value === "auto" ? item.manualStatus : form.elements.status.value} : null)
           dirty = false; renderEditor()
         }); box.append(button)
       }
@@ -129,14 +186,15 @@ try {
       if (["meme_personne", "distinctes"].includes(value) && (item.kind !== "identity" || item.people.length !== 2)) continue
       const option = element("option", title); option.value = value; decision.append(option)
     }
-    decision.value = item.status; note.value = item.note || ""
+    if (item.matches) decision.add(new Option(`Automatique · ${statusLabel(item.status)}`, "auto"))
+    decision.value = item.matches ? "auto" : item.status; note.value = item.note || ""
     const savedLabel = form.querySelector(".case-saving")
-    savedLabel.textContent = item.updated_at ? `Dernière note : ${new Date(item.updated_at).toLocaleString("fr-FR")}` : "Aucune décision enregistrée"
+    savedLabel.textContent = item.matches ? "Statut calculé à partir des deux arbres" : item.updated_at ? `Dernière note : ${new Date(item.updated_at).toLocaleString("fr-FR")}` : "Aucune décision enregistrée"
     form.addEventListener("input", () => {dirty = true; savedLabel.textContent = "Note non enregistrée"})
     form.addEventListener("submit", async event => {
       event.preventDefault()
       const button = form.querySelector("button[type=submit]"); button.disabled = true
-      const values = {id: item.id, title: item.title, kind: item.kind, people: item.people, status: decision.value, note: note.value}
+      const values = {id: item.id, title: item.title, kind: item.kind, people: item.people, status: decision.value === "auto" ? item.manualStatus : decision.value, note: note.value}
       decision.disabled = true; note.disabled = true
       try {
         await store.save(values)
@@ -179,6 +237,13 @@ try {
   })
   newForm.elements.other.addEventListener("change", () => newForm.elements.other.setCustomValidity(""))
   window.addEventListener("beforeunload", event => {if (dirty) {event.preventDefault(); event.returnValue = ""}})
+  if (!activeId) activeId = casesForSource().find(item =>
+    OPEN_STATUSES.has(item.status) && (!filter.value || item.people.includes(filter.value)) && item.severity === "prioritaire"
+  )?.id || casesForSource().find(item => OPEN_STATUSES.has(item.status) && (!filter.value || item.people.includes(filter.value)))?.id
+  const initialCase = casesForSource().find(item => item.id === activeId)
+  if (initialCase && !initialCase.people.includes(selectedPerson)) {
+    selectedPerson = initialCase.people.find(id => people.has(id)) || selectedPerson
+  }
   renderList(); renderEditor(); graph.update(); storageStatus()
   if (activeId) graph.focus()
 } catch (error) {status.textContent = error.message; status.classList.add("has-error")}

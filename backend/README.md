@@ -43,6 +43,16 @@ Les dépendances du backend sont des dépendances de production ; une installati
 
 Pour utiliser ce backend depuis le site, renseigner `window.GENEA_API_CONFIG.baseUrl` dans `site/index.html` et, si nécessaire, `apiKey`. Le serveur de développement `npm run edit` utilise ses propres sauvegardes locales.
 
+## Corrections de l’atelier
+
+Redéployer le service sur Render avant d’activer l’édition en ligne. Vérifier la branche de destination avant tout essai en écriture.
+
+- `GET /api/research-corrections?personId=8` renvoie les fiches comparables de `principal` et `racine` et leur historique.
+- `POST /api/research-corrections` reçoit `personId`, `caseId`, `source`, `reason` et `changes`. Chaque changement contient `field`, `before` par arbre, `targets` et `value`. Les dates acceptent JJ/MM/AAAA ou AAAA.
+- Pour annuler, envoyer `personId` et `undoId` au même point d’entrée. En cas de conflit, relire les fiches avant toute nouvelle validation.
+
+Une écriture enregistre les arbres concernés et le journal dans un même commit GitHub. Le journal est publié avec le site. Les sauvegardes complètes de l’éditeur transmettent aussi `baseVersion` pour détecter les modifications concurrentes. Recharger les anciens onglets pour bénéficier de cette protection.
+
 ## Migration sur Render
 
 Le point d’entrée reste `backend/server.js` et la commande de démarrage reste `npm run backend`. Le répertoire de travail doit être la racine du dépôt.

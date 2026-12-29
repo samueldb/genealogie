@@ -242,6 +242,14 @@ function warmUpPersistenceBackend() {
 
     function create(data, dataSource){
 
+      // Compare against the original JSON, before display-only avatar changes.
+      let baseVersion = dataSource.editable === false ? null : datasetVersion(data)
+      let saveQueue = Promise.resolve()
+      async function datasetVersion(value) {
+        const bytes = new TextEncoder().encode(JSON.stringify(value))
+        const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))
+        return Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("")
+      }
       data = applyAvatarFallback(data)
       const canPersistData = dataSource?.editable !== false
 
@@ -1568,7 +1576,12 @@ function warmUpPersistenceBackend() {
             hideSuggestions(suggestionBox)
             return
           }
-          suggestionBox.innerHTML = suggestions.map(name => `<div data-value="${name}">${name}</div>`).join('')
+          suggestionBox.replaceChildren(...suggestions.map(name => {
+            const option = document.createElement("div")
+            option.dataset.value = name
+            option.textContent = name
+            return option
+          }))
           suggestionBox.style.display = 'block'
         }
 
@@ -1609,7 +1622,8 @@ function warmUpPersistenceBackend() {
           updateSaveStatus('saving')
           saveTimeoutId = window.setTimeout(() => {
             saveTimeoutId = null
-            persistDataset(pendingSavePayload)
+            const snapshot = pendingSavePayload
+            saveQueue = saveQueue.then(() => persistDataset(snapshot))
           }, 800)
         }
 
@@ -1622,7 +1636,7 @@ function warmUpPersistenceBackend() {
           }
         }
 
-        function persistDataset(dataset) {
+        async function persistDataset(dataset) {
           if (!canPersistData) return
           const { endpoint, apiKey } = getPersistenceConfig()
           const headers = {"Content-Type": "application/json"}
@@ -1630,23 +1644,22 @@ function warmUpPersistenceBackend() {
             headers["x-api-key"] = apiKey
           }
 
-          fetch(endpoint, {
-            method: "POST",
-            headers,
-            body: JSON.stringify({data: dataset, source: dataSource.id})
-          })
-            .then(res => {
-              if (!res.ok) throw new Error("Server rejected save request")
-              return res.json()
+          try {
+            const response = await fetch(endpoint, {
+              method: "POST", headers,
+              body: JSON.stringify({data: dataset, source: dataSource.id, baseVersion: await baseVersion})
             })
-            .then(() => {
-              updateSaveStatus('success')
-              window.setTimeout(() => updateSaveStatus('idle'), 2500)
-            })
-            .catch(error => {
-              console.error(`Failed to persist ${dataSource.id}`, error)
-              updateSaveStatus('error', error.message)
-            })
+            if (response.status === 409) throw new Error("L’arbre a changé. Copiez vos modifications et rechargez la page.")
+            if (!response.ok) throw new Error("Le serveur a refusé la sauvegarde.")
+            await response.json()
+            baseVersion = datasetVersion(dataset)
+            updateSaveStatus('success')
+            window.setTimeout(() => {
+              if (saveStatusElement?.classList.contains("success")) updateSaveStatus('idle')
+            }, 2500)
+          } catch (error) {
+            updateSaveStatus('error', error.message)
+          }
         }
 
         function updateSaveStatus(state, message) {

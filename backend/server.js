@@ -1,4 +1,5 @@
 const express = require('express');
+const { processCorrections, CorrectionError, checkTreeVersion } = require('./research-corrections');
 const path = require('path');
 const { Octokit } = require('@octokit/rest');
 const dotenv = require('dotenv');
@@ -53,6 +54,31 @@ app.get('/api/research-notes', async (req, res) => {
   catch {res.status(502).json({error: 'Unable to read research journal'});}
 });
 
+app.options('/api/research-corrections', (req, res) => res.sendStatus(204));
+app.get('/api/research-corrections', ensureAuthorizedRequest, handleCorrections);
+app.post('/api/research-corrections', ensureAuthorizedRequest, handleCorrections);
+
+async function handleCorrections(req, res) {
+  try {
+    const input = req.method === 'POST' ? req.body : undefined;
+    const personId = req.method === 'POST' ? input?.personId : req.query.personId;
+    const ref = await latestSha();
+    const {response, writes} = await processCorrections(DATA_SOURCES,
+      file => fetchCurrentDataset(ref, file), personId, input);
+    if (writes.length) {
+      response.commit = await commitFiles(ref, writes,
+        input.undoId ? 'Annule une correction généalogique' : 'Applique une correction généalogique');
+    }
+    res.set('Cache-Control', 'no-store').json(response);
+  } catch (error) {
+    if (error instanceof CorrectionError) return res.status(error.status).json({error: error.message});
+    if (error.status === 409 || error.status === 422) {
+      return res.status(409).json({error: 'Le dépôt a changé. Rechargez la comparaison.'});
+    }
+    res.status(502).json({error: 'Échec de la communication avec le dépôt. Vérifiez l’historique avant de réessayer.'});
+  }
+}
+
 app.get('/health', (req, res) => {
   res.json({
     ok: true,
@@ -80,7 +106,7 @@ app.post('/api/family-data', ensureAuthorizedRequest, async (req, res) => {
       return res.status(403).json({ error: 'This compiled source is read-only.' });
     }
 
-    const commitSha = await commitDataset(payload.data, source);
+    const commitSha = await commitDataset(payload.data, source, payload.baseVersion);
     res.json({ success: true, commit: commitSha });
   } catch (error) {
     console.error('Failed to persist dataset', error);
@@ -120,21 +146,30 @@ function resolveDataSource(sourceId) {
   return DATA_SOURCES.find(source => source.id === normalizedId) || null;
 }
 
-async function commitDataset(dataset, source) {
+async function latestSha() {
   const latestRef = await octokit.git.getRef({
     owner: GITHUB_OWNER,
     repo: GITHUB_REPO,
     ref: `heads/${GITHUB_BRANCH}`
   });
 
-  const latestCommitSha = latestRef.data.object.sha;
+  return latestRef.data.object.sha;
+}
+
+async function commitDataset(dataset, source, baseVersion) {
+  const latestCommitSha = await latestSha();
   const currentDataset = await fetchCurrentDataset(latestCommitSha, source);
+  checkTreeVersion(currentDataset, baseVersion);
   if (source.id === 'research-notes') {
     const result = updateJournal(currentDataset, dataset);
     dataset = result.journal;
     source.onUpdated(result);
   }
-  const normalizedContent = formatDataset(dataset);
+  const message = source.id === 'research-notes' ? 'Documente une décision de recherche généalogique' : buildCommitMessage(currentDataset, dataset, source);
+  return commitFiles(latestCommitSha, [{path: source.path, data: dataset}], message);
+}
+
+async function commitFiles(latestCommitSha, writes, message) {
   const commitData = await octokit.git.getCommit({
     owner: GITHUB_OWNER,
     repo: GITHUB_REPO,
@@ -142,12 +177,12 @@ async function commitDataset(dataset, source) {
   });
 
   const baseTreeSha = commitData.data.tree.sha;
-  const treeEntries = [{
-    path: source.path,
+  const treeEntries = writes.map(file => ({
+    path: file.path,
     mode: '100644',
     type: 'blob',
-    content: normalizedContent
-  }];
+    content: formatDataset(file.data)
+  }));
 
   const newTree = await octokit.git.createTree({
     owner: GITHUB_OWNER,
@@ -156,7 +191,6 @@ async function commitDataset(dataset, source) {
     tree: treeEntries
   });
 
-  const message = source.id === 'research-notes' ? 'Documente une décision de recherche généalogique' : buildCommitMessage(currentDataset, dataset, source);
   const author = {
     name: COMMIT_AUTHOR_NAME,
     email: COMMIT_AUTHOR_EMAIL,
