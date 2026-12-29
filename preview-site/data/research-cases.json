@@ -37,7 +37,14 @@
           "locator": "Rubriques Haute-Garonne, Oise et Savoie"
         }
       ],
-      "severity": "controle"
+      "severity": "controle",
+      "suggestions": [
+        {
+          "field": "lastday",
+          "value": "1999-10-16",
+          "sourceIndex": 2
+        }
+      ]
     },
     {
       "id": "web-yvon",
@@ -58,7 +65,14 @@
           "locator": "Rubriques Haute-Garonne, Oise et Savoie"
         }
       ],
-      "severity": "controle"
+      "severity": "controle",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1938-09-12",
+          "sourceIndex": 0
+        }
+      ]
     },
     {
       "id": "web-marc",
@@ -79,7 +93,14 @@
           "locator": "Rubriques Haute-Garonne, Oise et Savoie"
         }
       ],
-      "severity": "prioritaire"
+      "severity": "prioritaire",
+      "suggestions": [
+        {
+          "field": "lastday",
+          "value": "2014-11-14",
+          "sourceIndex": 0
+        }
+      ]
     },
     {
       "id": "web-theophile",
@@ -116,7 +137,19 @@
           "locator": "Rubriques Haute-Garonne, Oise et Savoie"
         }
       ],
-      "severity": "prioritaire"
+      "severity": "prioritaire",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1917-08-21",
+          "sourceIndex": 2
+        },
+        {
+          "field": "birthday",
+          "value": "1917-08-22",
+          "sourceIndex": 0
+        }
+      ]
     },
     {
       "id": "web-marguerite",
@@ -137,7 +170,14 @@
           "locator": "Naissance 5 février 1913 ; décès 21 décembre 2010"
         }
       ],
-      "severity": "prioritaire"
+      "severity": "prioritaire",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1913-02-05",
+          "sourceIndex": 0
+        }
+      ]
     },
     {
       "id": "web-regis",
@@ -189,7 +229,14 @@
           "locator": "Entrée franguig : parents Jean Baptiste Deschamps Berger et Jeanne Louise Vivet"
         }
       ],
-      "severity": "controle"
+      "severity": "controle",
+      "suggestions": [
+        {
+          "field": "lastday",
+          "value": "1879-02-26",
+          "sourceIndex": 0
+        }
+      ]
     },
     {
       "id": "web-famille-antoine",
@@ -225,6 +272,13 @@
       ],
       "detail": "Arbre DB : 1698-04-06T00:00:00.000Z. Relevé NMD : 1698-06-06. Benoît dit Berger - Par-mar : Etienne Berger et Bartholoméa Martin",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1698-06-06",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 1243",
@@ -243,6 +297,13 @@
       ],
       "detail": "Arbre DB : 1704-04-06T00:00:00.000Z. Relevé NMD : 1703-04-06. ",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1703-04-06",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 1331",
@@ -261,6 +322,13 @@
       ],
       "detail": "Arbre DB : 1716-10-04T00:00:00.000Z. Relevé NMD : 1716-10-14. ",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1716-10-14",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 1538",
@@ -279,6 +347,13 @@
       ],
       "detail": "Arbre DB : 1759-05-06T00:00:00.000Z. Relevé NMD : 1759-05-01. ",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1759-05-01",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 1991",
@@ -297,6 +372,13 @@
       ],
       "detail": "Arbre DB : 1761-01-01T00:00:00.000Z. Relevé NMD : 1762-01-12. ",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1762-01-12",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 2021",
@@ -315,6 +397,13 @@
       ],
       "detail": "Arbre DB : 1795-10-27T00:00:00.000Z. Relevé NMD : 1795-12-27. Montfort (ou 27/11 ?)",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1795-12-27",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 2274",
@@ -333,6 +422,13 @@
       ],
       "detail": "Arbre DB : 1798-10-26T00:00:00.000Z. Relevé NMD : 1799-10-26. Jumeau de Jean-Marie - 4 brumaire VII",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1799-10-26",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 2302",
@@ -351,6 +447,13 @@
       ],
       "detail": "Arbre DB : 1798-10-25T00:00:00.000Z. Relevé NMD : 1799-10-26. Jumeau de Charles - 4 brumaire VII",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1799-10-26",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 2303",
@@ -369,6 +472,13 @@
       ],
       "detail": "Arbre DB : 1802-08-11T00:00:00.000Z. Relevé NMD : 1802-08-15. 23 (ou 4 ?) Thermidor X",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1802-08-15",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 2327",
@@ -387,6 +497,13 @@
       ],
       "detail": "Arbre DB : 1807-04-17T00:00:00.000Z. Relevé NMD : 1807-04-16. ",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1807-04-16",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 2369",
@@ -405,6 +522,13 @@
       ],
       "detail": "Arbre DB : 1810-09-30T00:00:00.000Z. Relevé NMD : 1810-11-30. ",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1810-11-30",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 2404",
@@ -423,6 +547,13 @@
       ],
       "detail": "Arbre DB : 01/11/1882. Relevé NMD : 1882-11-09. Baptême à Montfort",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1882-11-09",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 3171",
@@ -441,6 +572,13 @@
       ],
       "detail": "Arbre DB : 01/01/1891. Relevé NMD : 1891-01-04. Montfort",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "birthday",
+          "value": "1891-01-04",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Naissances, ligne 3218",
@@ -459,6 +597,13 @@
       ],
       "detail": "Arbre DB : 1678-09-10T00:00:00.000Z. Relevé NMD : 1678-09-16. ",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "weddingday",
+          "value": "1678-09-16",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Mariages, ligne 85",
@@ -477,6 +622,13 @@
       ],
       "detail": "Arbre DB : 1678-09-10T00:00:00.000Z. Relevé NMD : 1678-09-16. ",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "weddingday",
+          "value": "1678-09-16",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Mariages, ligne 85",
@@ -495,6 +647,13 @@
       ],
       "detail": "Arbre DB : 1712-04-05T00:00:00.000Z. Relevé NMD : 1694-01-03. Contrat dotal 6E6763",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "weddingday",
+          "value": "1694-01-03",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Mariages, ligne 136",
@@ -513,6 +672,13 @@
       ],
       "detail": "Arbre DB : 1732-06-30T00:00:00.000Z. Relevé NMD : 1732-04-30. (Ou 3 avril ?)",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "weddingday",
+          "value": "1732-04-30",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Mariages, ligne 263",
@@ -531,6 +697,13 @@
       ],
       "detail": "Arbre DB : 1732-06-30T00:00:00.000Z. Relevé NMD : 1732-04-30. (Ou 3 avril ?)",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "weddingday",
+          "value": "1732-04-30",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Mariages, ligne 263",
@@ -549,6 +722,13 @@
       ],
       "detail": "Arbre DB : 1750-04-29T00:00:00.000Z. Relevé NMD : 1747-11-07. Troisième degré de consanguinité. Cet acte sera annulé et renouvelé en 1750",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "weddingday",
+          "value": "1747-11-07",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Mariages, ligne 303",
@@ -567,6 +747,13 @@
       ],
       "detail": "Arbre DB : 1750-04-29T00:00:00.000Z. Relevé NMD : 1747-11-07. Troisième degré de consanguinité. Cet acte sera annulé et renouvelé en 1750",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "weddingday",
+          "value": "1747-11-07",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Mariages, ligne 303",
@@ -585,6 +772,13 @@
       ],
       "detail": "Arbre DB : 1788-04-20T00:00:00.000Z. Relevé NMD : 1751-04-20. ",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "weddingday",
+          "value": "1751-04-20",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Mariages, ligne 318",
@@ -603,6 +797,13 @@
       ],
       "detail": "Arbre DB : 1798-01-01T00:00:00.000Z. Relevé NMD : 1798. 10 pluviose IX",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "lastday",
+          "value": "1798",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Décès, ligne 1211",
@@ -621,6 +822,13 @@
       ],
       "detail": "Arbre DB : 1828-10-22T00:00:00.000Z. Relevé NMD : 1828-10-21. Chute de cheval - Montfort",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "lastday",
+          "value": "1828-10-21",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Décès, ligne 1448",
@@ -639,6 +847,13 @@
       ],
       "detail": "Arbre DB : 1837-03-26T00:00:00.000Z. Relevé NMD : 1837-03-24. Montfort",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "lastday",
+          "value": "1837-03-24",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Décès, ligne 1556",
@@ -657,6 +872,13 @@
       ],
       "detail": "Arbre DB : 01/01/1892. Relevé NMD : 1892-07-25. Montfort - Agée de 18 mois",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "lastday",
+          "value": "1892-07-25",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Décès, ligne 1807",
@@ -675,6 +897,13 @@
       ],
       "detail": "Arbre DB : 1907-11-09T00:00:00.000Z. Relevé NMD : 1907-11-06. ",
       "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "suggestions": [
+        {
+          "field": "lastday",
+          "value": "1907-11-06",
+          "sourceIndex": 0
+        }
+      ],
       "sources": [
         {
           "title": "NMD — Décès, ligne 1899",

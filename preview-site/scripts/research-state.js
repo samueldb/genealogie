@@ -2,7 +2,7 @@ export const RESEARCH_STATUSES = {
   a_etudier: "À étudier", en_cours: "En cours", meme_personne: "Rapprochement retenu",
   distinctes: "Personnes distinctes", resolu: "Résolu / documenté", ecarte: "Piste écartée"
 }
-export const OPEN_STATUSES = new Set(["a_etudier", "en_cours"])
+export const OPEN_STATUSES = new Set(["a_etudier", "en_cours", "partiel"])
 const KEY = "genealogie-research-journal-v1"
 export const emptyJournal = () => ({version: 1, revision: 0, entries: []})
 
@@ -16,11 +16,41 @@ export function validateEntry(entry) {
   return entry
 }
 
-export function effectiveCases(seed, journal) {
+const dateKey = value => String(value || "").split("T")[0].replace(/^(\d\d)\/(\d\d)\/(\d{4})$/, "$3-$2-$1")
+
+// Keep the initial evidence and the manual decision intact, even after undo.
+function dateProgress(item, corrections, trees) {
+  if (item.kind !== "date" || item.people.length !== 1 || !item.suggestions?.length) return item
+  const id = item.people[0]
+  const history = corrections.filter(c => c.caseId === item.id && c.personId === id)
+  if (!history.length) return item
+  const undone = new Set(history.map(c => c.undoId).filter(Boolean))
+  const active = history.filter(c => !c.undoId && !undone.has(c.id))
+  const fields = [...new Set(item.suggestions.map(s => s.field))]
+  const matches = []
+  for (const field of fields) {
+    const proposed = item.suggestions.filter(s => s.field === field).map(s => s.value)
+    const change = active.flatMap(c => c.changes).reverse().find(c => c.field === field)
+    if (!change || !proposed.includes(dateKey(change.value))) continue
+    const value = dateKey(change.value)
+    const targets = ["principal", "racine"].filter(tree => dateKey(trees[tree]?.get(id)?.[field]) === value)
+    if (targets.some(tree => change.targets.includes(tree))) matches.push({field, value, targets})
+  }
+  const progress = {...item, correctionHistory: history, manualStatus: item.status}
+  if (!matches.length || !OPEN_STATUSES.has(item.status)) return progress
+  const complete = matches.length === fields.length && matches.every(m => m.targets.length === 2)
+  return {...progress, matches, status: complete ? "resolu" : "partiel"}
+}
+
+export function effectiveCases(seed, journal, trees = {}) {
   const entries = new Map(journal.entries.map(entry => [entry.id, entry]))
-  const result = seed.map(item => ({...item, status: "a_etudier", note: "", revision: 0, ...entries.get(item.id)}))
+  const result = seed.map(item => {
+    const saved = entries.get(item.id)
+    const matching = saved && saved.kind === item.kind && JSON.stringify(saved.people) === JSON.stringify(item.people)
+    return dateProgress({status: "a_etudier", note: "", revision: 0, ...(matching ? saved : {}), ...item, suggestions: item.suggestions}, journal.corrections || [], trees)
+  })
   const ids = new Set(seed.map(item => item.id))
-  for (const entry of journal.entries) if (!ids.has(entry.id)) result.push({...entry, sources: entry.sources || [], detail: "Dossier ajouté au journal de recherche."})
+  for (const entry of journal.entries) if (!ids.has(entry.id)) result.push({...entry, suggestions: undefined, sources: entry.sources || [], detail: "Dossier ajouté au journal de recherche."})
   return result
 }
 
@@ -30,7 +60,7 @@ export function hypotheses(cases, ids) {
     .filter(edge => edge.source !== edge.target && ids.has(edge.source) && ids.has(edge.target))
 }
 
-export function createResearchStore({seed = [], journal = emptyJournal(), storage, endpoint = ""} = {}) {
+export function createResearchStore({seed = [], journal = emptyJournal(), storage, trees = {}, endpoint = ""} = {}) {
   let state = JSON.parse(JSON.stringify(journal))
   let pending = new Map(), lastError = "", saving = false
   const conflicts = new Map()
@@ -91,8 +121,18 @@ export function createResearchStore({seed = [], journal = emptyJournal(), storag
     } catch {}
   })
   return {
-    cases: () => effectiveCases(seed, current()),
+    cases: () => effectiveCases(seed, current(), trees),
     journal: current,
+    recordCorrection(result) {
+      const id = result.correction.personId
+      for (const tree of ["principal", "racine"]) {
+        trees[tree] ||= new Map()
+        trees[tree].set(id, result[tree])
+      }
+      state.corrections = [...(state.corrections || []).filter(c => c.personId !== id), ...result.corrections]
+      state.revision++
+      notify()
+    },
     status: () => ({saving, pending: pending.size, error: lastError, persistent: Boolean(endpoint)}),
     conflict: id => conflicts.get(id),
     resolveConflict(id, keepLocal, values) {
@@ -122,6 +162,10 @@ export function createResearchStore({seed = [], journal = emptyJournal(), storag
       input.entries.forEach(validateEntry)
       const ids = new Set()
       for (const entry of input.entries) {
+        const original = seed.find(item => item.id === entry.id)
+        if (original && (original.kind !== entry.kind || JSON.stringify(original.people) !== JSON.stringify(entry.people))) {
+          throw new Error("Le dossier importé ne concerne pas les mêmes personnes ou le même type de recherche.")
+        }
         if (ids.has(entry.id)) throw new Error("Le journal importé contient des dossiers en double")
         ids.add(entry.id)
         const existing = current().entries.find(item => item.id === entry.id)
@@ -152,5 +196,13 @@ export async function loadResearchStore() {
   journal.entries.forEach(validateEntry)
   let storage
   try {storage = window.localStorage} catch {}
-  return createResearchStore({seed: seed.cases, journal, storage, endpoint})
+  const trees = {}
+  if (journal.corrections?.length) {
+    await Promise.all(["principal", "racine"].map(async tree => {
+      const response = await fetch(`data/${tree}.json`, {cache: "no-store"})
+      if (!response.ok) throw new Error("Impossible de vérifier les corrections dans les deux arbres.")
+      trees[tree] = new Map((await response.json()).map(p => [String(p.id), p.data]))
+    }))
+  }
+  return createResearchStore({seed: seed.cases, journal, storage, endpoint, trees})
 }

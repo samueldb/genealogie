@@ -1,5 +1,29 @@
 {
   "version": 1,
-  "revision": 0,
-  "entries": []
+  "revision": 1,
+  "entries": [],
+  "corrections": [
+    {
+      "id": "a9ed8b8d-d1d1-4724-98e9-537f188e47f2",
+      "personId": "9",
+      "updated_at": "2026-12-29T21:34:22.568Z",
+      "caseId": "web-marc",
+      "source": "Index des décès Deschampsberger — six entrées issues du fichier INSEE · Rubrique Savoie",
+      "reason": "correction légitime",
+      "changes": [
+        {
+          "field": "lastday",
+          "targets": [
+            "principal",
+            "racine"
+          ],
+          "value": "14/11/2014",
+          "before": {
+            "principal": "2015-11-15T00:00:10.000Z",
+            "racine": "2015-11-15T00:00:10.000Z"
+          }
+        }
+      ]
+    }
+  ]
 }
