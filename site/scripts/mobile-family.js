@@ -87,7 +87,9 @@ export function setupMobileFamily({container, getData, getPersonId, onSelect, on
     if (!family.parents.length && !family.siblings.length && !family.spouses.length && !family.children.length) {
       const empty = document.createElement("p")
       empty.className = "mobile-family__empty"
-      empty.textContent = "Aucun proche n’est encore renseigné pour cette personne. Sa fiche permet d’en ajouter."
+      empty.textContent = family.person.study
+        ? "Aucun lien familial n’est encore établi dans cette compilation. La fiche conserve les indications de la source."
+        : "Aucun proche n’est encore renseigné pour cette personne. Sa fiche permet d’en ajouter."
       container.append(empty)
     }
     container.scrollTop = scrollTop

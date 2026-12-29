@@ -40,6 +40,10 @@ function checkSite(siteDir = path.resolve(__dirname, '../site')) {
   }
   localFile('index.html');
   localFile('includes/header.html');
+  localFile('data/research-cases.json');
+  localFile('data/research-notes.json');
+  const journal = JSON.parse(fs.readFileSync(path.join(siteDir, 'data/research-notes.json'), 'utf8'));
+  assert(journal.version === 1 && Array.isArray(journal.entries), 'Invalid research journal');
   for (const source of window.GENEA_DATA_SOURCES) {
     const backendSource = DEFAULT_DATA_SOURCES.find(item => item.id === source.id);
     assert(backendSource && backendSource.path === `site/${source.dataUrl}`, `Frontend/backend source mismatch: ${source.id}`);

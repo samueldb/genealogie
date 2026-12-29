@@ -1,7 +1,12 @@
 const DEFAULT_DATA_SOURCES = [
   { id: 'principal', path: 'site/data/principal.json' },
-  { id: 'racine', path: 'site/data/racine.json' }
+  { id: 'racine', path: 'site/data/racine.json' },
+  { id: 'montfort', path: 'site/data/montfort.json' }
 ];
+
+function isReadOnlySource(source) {
+  return source?.id === 'montfort';
+}
 
 // Accept the previous Render configuration while always writing to the new paths.
 const LEGACY_PATHS = {
@@ -51,4 +56,4 @@ function parseDataSources(rawValue, fallbackFiles = []) {
   }).filter(Boolean);
 }
 
-module.exports = { DEFAULT_DATA_SOURCES, normalizeSourceId, parseDataSources };
+module.exports = { DEFAULT_DATA_SOURCES, normalizeSourceId, parseDataSources, isReadOnlySource };

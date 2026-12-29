@@ -1,0 +1,1842 @@
+{
+  "version": 1,
+  "generated_at": "2026-11-07",
+  "cases": [
+    {
+      "id": "web-elie",
+      "kind": "date",
+      "title": "Élie : naissance confirmée, décès à préciser",
+      "people": [
+        "76"
+      ],
+      "detail": "Naissance exacte confirmée par le SHD. L’index dérivé de l’INSEE donne le 16 octobre 1999, là où Arbre DB porte le 1er janvier 1999, possiblement conventionnel. La notice AERI indique un domicile à Moûtiers en 1940 ; elle ne prouve pas une résidence à Montfort.",
+      "action": "Complément proposé, sous contrôle de l’acte de décès ; conserver la valeur DB en attendant.",
+      "sources": [
+        {
+          "id": "shd",
+          "title": "SHD — Dossiers administratifs de résistants, lettre D",
+          "url": "https://museedelaresistanceenligne.org/musee/doc/pdf/ressource_source/SHDGR_16P_D.pdf",
+          "type": "Instrument de recherche du Service historique de la Défense, hébergé par le Musée de la Résistance",
+          "access": "PDF téléchargé et texte extrait ; pages 386, 390 et 391 vérifiées",
+          "locator": "GR 16 P 178421, 178688, 178689, 178690"
+        },
+        {
+          "id": "aeri-elie",
+          "title": "Musée de la Résistance — Élie Deschamps-Berger",
+          "url": "https://museedelaresistanceenligne.org/personnedetail.php?id=32987",
+          "type": "Notice institutionnelle AERI, La Résistance en Savoie (2012)",
+          "access": "Page intégrale consultée par téléchargement HTTP",
+          "locator": "État civil et commentaires"
+        },
+        {
+          "id": "deces-db",
+          "title": "Index des décès Deschampsberger — six entrées issues du fichier INSEE",
+          "url": "https://www.acte-deces.fr/recherche-deces-famille-deschampsberger",
+          "type": "Index privé dérivé du fichier INSEE ; ne remplace pas les actes",
+          "access": "Page intégrale consultée par téléchargement HTTP ; mise à jour affichée : 23 octobre 2026",
+          "locator": "Rubriques Haute-Garonne, Oise et Savoie"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "web-yvon",
+      "kind": "date",
+      "title": "Yvon : décès exact, jour et mois de naissance à préciser",
+      "people": [
+        "85"
+      ],
+      "detail": "Le décès concorde exactement. L’index donne le 12 septembre 1938 contre le 1er janvier 1938 dans DB. Le 1er janvier peut coder une année seule : aucune erreur certaine n’est déduite.",
+      "action": "Consulter l’acte de naissance ou de décès avant toute modification.",
+      "sources": [
+        {
+          "id": "deces-db",
+          "title": "Index des décès Deschampsberger — six entrées issues du fichier INSEE",
+          "url": "https://www.acte-deces.fr/recherche-deces-famille-deschampsberger",
+          "type": "Index privé dérivé du fichier INSEE ; ne remplace pas les actes",
+          "access": "Page intégrale consultée par téléchargement HTTP ; mise à jour affichée : 23 octobre 2026",
+          "locator": "Rubriques Haute-Garonne, Oise et Savoie"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "web-marc",
+      "kind": "date",
+      "title": "Marc : décès en 2014 dans l’index, 2015 dans DB",
+      "people": [
+        "9"
+      ],
+      "detail": "Le prénom, le patronyme et la naissance exacte renforcent le rapprochement avec Marc Laurent Germain. DB donne le 15 novembre 2015, l’index le 14 novembre 2014. Une erreur d’année et de jour est possible ; l’index seul ne tranche pas définitivement.",
+      "action": "Priorité : contrôler l’acte 11 de Saint-Marcel, année 2014, et la pièce familiale justifiant 2015.",
+      "sources": [
+        {
+          "id": "deces-db",
+          "title": "Index des décès Deschampsberger — six entrées issues du fichier INSEE",
+          "url": "https://www.acte-deces.fr/recherche-deces-famille-deschampsberger",
+          "type": "Index privé dérivé du fichier INSEE ; ne remplace pas les actes",
+          "access": "Page intégrale consultée par téléchargement HTTP ; mise à jour affichée : 23 octobre 2026",
+          "locator": "Rubriques Haute-Garonne, Oise et Savoie"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "web-theophile",
+      "kind": "date",
+      "title": "Théophile / Aimé : trois dates de naissance concurrentes",
+      "people": [
+        "8"
+      ],
+      "detail": "DB : 17 août 1917 ; index INSEE dérivé : 21 août ; SHD sous le nom Aimé Deschamps : 22 août. La cote SHD est celle déjà citée dans DB, mais l’équivalence d’identité doit être vérifiée sur le dossier. La notice AERI confirme le domicile à Montfort en 1940 et le parcours de résistance. Le décès concorde.",
+      "action": "Comparer acte de naissance, acte de décès et dossier GR 16 P 178421 ; ne choisir aucune des trois dates automatiquement.",
+      "sources": [
+        {
+          "id": "shd",
+          "title": "SHD — Dossiers administratifs de résistants, lettre D",
+          "url": "https://museedelaresistanceenligne.org/musee/doc/pdf/ressource_source/SHDGR_16P_D.pdf",
+          "type": "Instrument de recherche du Service historique de la Défense, hébergé par le Musée de la Résistance",
+          "access": "PDF téléchargé et texte extrait ; pages 386, 390 et 391 vérifiées",
+          "locator": "GR 16 P 178421, 178688, 178689, 178690"
+        },
+        {
+          "id": "aeri-theophile",
+          "title": "Musée de la Résistance — Théophile, Aimé Deschamps-Berger",
+          "url": "https://museedelaresistanceenligne.org/personnedetail.php?id=32990",
+          "type": "Notice institutionnelle AERI, La Résistance en Savoie (2012)",
+          "access": "Page intégrale consultée par téléchargement HTTP",
+          "locator": "État civil, domicile en 1940 et Résistance"
+        },
+        {
+          "id": "deces-db",
+          "title": "Index des décès Deschampsberger — six entrées issues du fichier INSEE",
+          "url": "https://www.acte-deces.fr/recherche-deces-famille-deschampsberger",
+          "type": "Index privé dérivé du fichier INSEE ; ne remplace pas les actes",
+          "access": "Page intégrale consultée par téléchargement HTTP ; mise à jour affichée : 23 octobre 2026",
+          "locator": "Rubriques Haute-Garonne, Oise et Savoie"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "web-marguerite",
+      "kind": "date",
+      "title": "Marguerite Vivet : 5 ou 8 février 1913",
+      "people": [
+        "58"
+      ],
+      "detail": "Rapprochement probable avec Marie Marguerite : patronyme, prénom d’usage, année de naissance et décès exact concordants. La naissance diffère de trois jours. La filiation et le conjoint ne sont pas établis par le résultat indexé.",
+      "action": "Vérifier le conjoint Onésime et l’acte original avant de confirmer cette identité et de corriger une date.",
+      "sources": [
+        {
+          "id": "deces-vivet",
+          "title": "GénéaFrance — Marie Marguerite Vivet",
+          "url": "https://geneafrance.com/france/deces/?deces=29427645",
+          "type": "Index privé dérivé du fichier INSEE",
+          "access": "Résultat indexé consulté ; page directe indisponible dans l’outil web",
+          "locator": "Naissance 5 février 1913 ; décès 21 décembre 2010"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "web-regis",
+      "kind": "identity",
+      "title": "François-Régis 1886 et François / Francis Régis 1910 : fusion à proscrire",
+      "people": [
+        "77",
+        "nmd-N-3190-sujet",
+        "nmd-N-3314-sujet"
+      ],
+      "detail": "Le SHD répertorie François Régis né en 1910 ; l’index des décès donne Francis Régis 1910–1993. NMD relève un François-Régis né le 12 mai 1886 de Tardivet, décédé le 23 décembre 1907, et un autre né le 20 mai 1910 de Cochet. DB ID 77 associe une naissance en 1886, la mère Cochet et un décès en 1993. Cela suggère une confusion de deux demi-frères ; le mariage et les enfants de l’ID 77 doivent être contrôlés séparément.",
+      "action": "Priorité : reconstituer les deux fratries et lire les actes de 1886, 1907, 1910 et le mariage de 1932. Aucune fusion ni réattribution appliquée.",
+      "sources": [
+        {
+          "id": "shd",
+          "title": "SHD — Dossiers administratifs de résistants, lettre D",
+          "url": "https://museedelaresistanceenligne.org/musee/doc/pdf/ressource_source/SHDGR_16P_D.pdf",
+          "type": "Instrument de recherche du Service historique de la Défense, hébergé par le Musée de la Résistance",
+          "access": "PDF téléchargé et texte extrait ; pages 386, 390 et 391 vérifiées",
+          "locator": "GR 16 P 178421, 178688, 178689, 178690"
+        },
+        {
+          "id": "deces-db",
+          "title": "Index des décès Deschampsberger — six entrées issues du fichier INSEE",
+          "url": "https://www.acte-deces.fr/recherche-deces-famille-deschampsberger",
+          "type": "Index privé dérivé du fichier INSEE ; ne remplace pas les actes",
+          "access": "Page intégrale consultée par téléchargement HTTP ; mise à jour affichée : 23 octobre 2026",
+          "locator": "Rubriques Haute-Garonne, Oise et Savoie"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "web-jeanne",
+      "kind": "date",
+      "title": "Jeanne Marie : 26 février ou 26 mai 1879",
+      "people": [
+        "166"
+      ],
+      "detail": "Le résultat franguig donne les mêmes parents et la même naissance, mais un décès le 26 février 1879. DB indique le 26 mai et cite une coupure de presse parlant des derniers jours de mai. Le texte de presse est une transcription locale non revérifiée en ligne ; l’arbre collaboratif ne prévaut pas sur DB.",
+      "action": "Lire l’acte de décès et le Patriote savoisien du 18 juin 1879 ; ne pas remplacer mai par février.",
+      "sources": [
+        {
+          "id": "geneanet-jeanne",
+          "title": "Geneanet — résultat Jeanne Marie Deschamps Berger, arbre franguig",
+          "url": "https://nl.geneanet.org/fonds/individus/?go=1&nom=BERGER&page=1&prenom=Jeanne+Marie&size=100",
+          "type": "Arbre collaboratif ; dépendance éventuelle avec le relevé local inconnue",
+          "access": "Résultat indexé consulté ; fiche individuelle non accessible",
+          "locator": "Entrée franguig : parents Jean Baptiste Deschamps Berger et Jeanne Louise Vivet"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "web-famille-antoine",
+      "kind": "date",
+      "title": "Divergence dans le récit familial",
+      "people": [
+        "31",
+        "34",
+        "35",
+        "36",
+        "8"
+      ],
+      "detail": "La nécrologie présente une succession frère puis sœur après Antoine. DB place Laurence en 1915 et Théophile en 1917. Il s’agit d’une divergence dans le récit web ; elle ne justifie aucune modification de filiation ni de date.",
+      "action": "Retenir les dates DB ; contrôler les actes de naissance si nécessaire.",
+      "sources": [
+        {
+          "id": "irfa",
+          "title": "IRFA — Antoine Deschamps-Berger, missionnaire 3613",
+          "url": "https://irfa.paris/missionnaire/3613-deschamps-berger-antoine/",
+          "type": "Notice institutionnelle et nécrologie",
+          "access": "Page intégrale consultée",
+          "locator": "Identité, biographie et nécrologie, paragraphes La famille et Sa vie en France"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-179-N:1243-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "179"
+      ],
+      "detail": "Arbre DB : 1698-04-06T00:00:00.000Z. Relevé NMD : 1698-06-06. Benoît dit Berger - Par-mar : Etienne Berger et Bartholoméa Martin",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 1243",
+          "locator": "Références 20 - 107",
+          "excerpt": "1698-06-06 · Benoît dit Berger - Par-mar : Etienne Berger et Bartholoméa Martin"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-178-N:1331-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "178"
+      ],
+      "detail": "Arbre DB : 1704-04-06T00:00:00.000Z. Relevé NMD : 1703-04-06. ",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 1331",
+          "locator": "Références ?",
+          "excerpt": "1703-04-06 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-173-N:1538-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "173"
+      ],
+      "detail": "Arbre DB : 1716-10-04T00:00:00.000Z. Relevé NMD : 1716-10-14. ",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 1538",
+          "locator": "Références 20 - 107",
+          "excerpt": "1716-10-14 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-186-N:1991-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "186"
+      ],
+      "detail": "Arbre DB : 1759-05-06T00:00:00.000Z. Relevé NMD : 1759-05-01. ",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 1991",
+          "locator": "Références 107",
+          "excerpt": "1759-05-01 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-187-N:2021-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "187"
+      ],
+      "detail": "Arbre DB : 1761-01-01T00:00:00.000Z. Relevé NMD : 1762-01-12. ",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2021",
+          "locator": "Références 107",
+          "excerpt": "1762-01-12 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-41-N:2274-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "41"
+      ],
+      "detail": "Arbre DB : 1795-10-27T00:00:00.000Z. Relevé NMD : 1795-12-27. Montfort (ou 27/11 ?)",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2274",
+          "locator": "Références 14 - 23",
+          "excerpt": "1795-12-27 · Montfort (ou 27/11 ?)"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-127-N:2302-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "127"
+      ],
+      "detail": "Arbre DB : 1798-10-26T00:00:00.000Z. Relevé NMD : 1799-10-26. Jumeau de Jean-Marie - 4 brumaire VII",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2302",
+          "locator": "Références 14 - 23",
+          "excerpt": "1799-10-26 · Jumeau de Jean-Marie - 4 brumaire VII"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-126-N:2303-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "126"
+      ],
+      "detail": "Arbre DB : 1798-10-25T00:00:00.000Z. Relevé NMD : 1799-10-26. Jumeau de Charles - 4 brumaire VII",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2303",
+          "locator": "Références 14 - 23",
+          "excerpt": "1799-10-26 · Jumeau de Charles - 4 brumaire VII"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-159-N:2327-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "159"
+      ],
+      "detail": "Arbre DB : 1802-08-11T00:00:00.000Z. Relevé NMD : 1802-08-15. 23 (ou 4 ?) Thermidor X",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2327",
+          "locator": "Références 14 - 23",
+          "excerpt": "1802-08-15 · 23 (ou 4 ?) Thermidor X"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-128-N:2369-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "128"
+      ],
+      "detail": "Arbre DB : 1807-04-17T00:00:00.000Z. Relevé NMD : 1807-04-16. ",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2369",
+          "locator": "Références 14 - 108",
+          "excerpt": "1807-04-16 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-163-N:2404-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "163"
+      ],
+      "detail": "Arbre DB : 1810-09-30T00:00:00.000Z. Relevé NMD : 1810-11-30. ",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2404",
+          "locator": "Références 14 - 108 - 301",
+          "excerpt": "1810-11-30 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-108-N:3171-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "108"
+      ],
+      "detail": "Arbre DB : 01/11/1882. Relevé NMD : 1882-11-09. Baptême à Montfort",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 3171",
+          "locator": "Références 104 - 303",
+          "excerpt": "1882-11-09 · Baptême à Montfort"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-9bcbed40-d62f-4ad8-9276-84ccaee85880-N:3218-sujet",
+      "kind": "date",
+      "title": "Naissances : date DB et date de l’acte à comparer",
+      "people": [
+        "9bcbed40-d62f-4ad8-9276-84ccaee85880"
+      ],
+      "detail": "Arbre DB : 01/01/1891. Relevé NMD : 1891-01-04. Montfort",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 3218",
+          "locator": "Références 104 - 303",
+          "excerpt": "1891-01-04 · Montfort"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-211-M:85-epoux",
+      "kind": "date",
+      "title": "Mariages : date DB et date de l’acte à comparer",
+      "people": [
+        "211"
+      ],
+      "detail": "Arbre DB : 1678-09-10T00:00:00.000Z. Relevé NMD : 1678-09-16. ",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 85",
+          "locator": "Références 20",
+          "excerpt": "1678-09-16 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-212-M:85-epouse",
+      "kind": "date",
+      "title": "Mariages : date DB et date de l’acte à comparer",
+      "people": [
+        "212"
+      ],
+      "detail": "Arbre DB : 1678-09-10T00:00:00.000Z. Relevé NMD : 1678-09-16. ",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 85",
+          "locator": "Références 20",
+          "excerpt": "1678-09-16 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-170-M:136-epouse",
+      "kind": "date",
+      "title": "Mariages : date DB et date de l’acte à comparer",
+      "people": [
+        "170"
+      ],
+      "detail": "Arbre DB : 1712-04-05T00:00:00.000Z. Relevé NMD : 1694-01-03. Contrat dotal 6E6763",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 136",
+          "locator": "Références 101 - 402",
+          "excerpt": "1694-01-03 · Contrat dotal 6E6763"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-175-M:263-epoux",
+      "kind": "date",
+      "title": "Mariages : date DB et date de l’acte à comparer",
+      "people": [
+        "175"
+      ],
+      "detail": "Arbre DB : 1732-06-30T00:00:00.000Z. Relevé NMD : 1732-04-30. (Ou 3 avril ?)",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 263",
+          "locator": "Références 20 - 101 - 402",
+          "excerpt": "1732-04-30 · (Ou 3 avril ?)"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-174-M:263-epouse",
+      "kind": "date",
+      "title": "Mariages : date DB et date de l’acte à comparer",
+      "people": [
+        "174"
+      ],
+      "detail": "Arbre DB : 1732-06-30T00:00:00.000Z. Relevé NMD : 1732-04-30. (Ou 3 avril ?)",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 263",
+          "locator": "Références 20 - 101 - 402",
+          "excerpt": "1732-04-30 · (Ou 3 avril ?)"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-176-M:303-epoux",
+      "kind": "date",
+      "title": "Mariages : date DB et date de l’acte à comparer",
+      "people": [
+        "176"
+      ],
+      "detail": "Arbre DB : 1750-04-29T00:00:00.000Z. Relevé NMD : 1747-11-07. Troisième degré de consanguinité. Cet acte sera annulé et renouvelé en 1750",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 303",
+          "locator": "Références 101 - 402",
+          "excerpt": "1747-11-07 · Troisième degré de consanguinité. Cet acte sera annulé et renouvelé en 1750"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-177-M:303-epouse",
+      "kind": "date",
+      "title": "Mariages : date DB et date de l’acte à comparer",
+      "people": [
+        "177"
+      ],
+      "detail": "Arbre DB : 1750-04-29T00:00:00.000Z. Relevé NMD : 1747-11-07. Troisième degré de consanguinité. Cet acte sera annulé et renouvelé en 1750",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 303",
+          "locator": "Références 101 - 402",
+          "excerpt": "1747-11-07 · Troisième degré de consanguinité. Cet acte sera annulé et renouvelé en 1750"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-135-M:318-epoux",
+      "kind": "date",
+      "title": "Mariages : date DB et date de l’acte à comparer",
+      "people": [
+        "135"
+      ],
+      "detail": "Arbre DB : 1788-04-20T00:00:00.000Z. Relevé NMD : 1751-04-20. ",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 318",
+          "locator": "Références 101 - 402",
+          "excerpt": "1751-04-20 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-137-D:1211-sujet",
+      "kind": "date",
+      "title": "Décès : date DB et date de l’acte à comparer",
+      "people": [
+        "137"
+      ],
+      "detail": "Arbre DB : 1798-01-01T00:00:00.000Z. Relevé NMD : 1798. 10 pluviose IX",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1211",
+          "locator": "Références 23",
+          "excerpt": "1798 · 10 pluviose IX"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-143-D:1448-sujet",
+      "kind": "date",
+      "title": "Décès : date DB et date de l’acte à comparer",
+      "people": [
+        "143"
+      ],
+      "detail": "Arbre DB : 1828-10-22T00:00:00.000Z. Relevé NMD : 1828-10-21. Chute de cheval - Montfort",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1448",
+          "locator": "Références 15 - 21 - 103 - 302",
+          "excerpt": "1828-10-21 · Chute de cheval - Montfort"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-159-D:1556-sujet",
+      "kind": "date",
+      "title": "Décès : date DB et date de l’acte à comparer",
+      "people": [
+        "159"
+      ],
+      "detail": "Arbre DB : 1837-03-26T00:00:00.000Z. Relevé NMD : 1837-03-24. Montfort",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1556",
+          "locator": "Références 15 - 21 - 103 - 302",
+          "excerpt": "1837-03-24 · Montfort"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-9bcbed40-d62f-4ad8-9276-84ccaee85880-D:1807-sujet",
+      "kind": "date",
+      "title": "Décès : date DB et date de l’acte à comparer",
+      "people": [
+        "9bcbed40-d62f-4ad8-9276-84ccaee85880"
+      ],
+      "detail": "Arbre DB : 01/01/1892. Relevé NMD : 1892-07-25. Montfort - Agée de 18 mois",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1807",
+          "locator": "Références 104 - 303",
+          "excerpt": "1892-07-25 · Montfort - Agée de 18 mois"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-44-D:1899-sujet",
+      "kind": "date",
+      "title": "Décès : date DB et date de l’acte à comparer",
+      "people": [
+        "44"
+      ],
+      "detail": "Arbre DB : 1907-11-09T00:00:00.000Z. Relevé NMD : 1907-11-06. ",
+      "action": "Distinguer la date de l’événement de celle du baptême ou de la sépulture ; lire la pièce originale.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1899",
+          "locator": "Références 116 - 303",
+          "excerpt": "1907-11-06 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-172-nmd-N-820-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "172",
+        "nmd-N-820-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 820. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 820",
+          "locator": "Références 20 - 107",
+          "excerpt": "1669-01-01 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-167-nmd-N-889-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "167",
+        "nmd-N-889-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 889. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 889",
+          "locator": "Références 20 - 107",
+          "excerpt": "1673-03-01 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-173-nmd-N-1198-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "173",
+        "nmd-N-1198-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 1198. parenté discordante ; dates éloignées. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 1198",
+          "locator": "Références 20 - 107",
+          "excerpt": "1695-11-12 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-178-nmd-N-1198-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "178",
+        "nmd-N-1198-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 1198. dates éloignées. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 1198",
+          "locator": "Références 20 - 107",
+          "excerpt": "1695-11-12 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-169-nmd-N-1321-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "169",
+        "nmd-N-1321-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 1321. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 1321",
+          "locator": "Références 20 - 107",
+          "excerpt": "1702-11-28 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-135-nmd-N-1609-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "135",
+        "nmd-N-1609-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 1609. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 1609",
+          "locator": "Références 107",
+          "excerpt": "1723-07-11 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-141-nmd-N-1972-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "141",
+        "nmd-N-1972-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 1972. dates éloignées. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 1972",
+          "locator": "Références 107",
+          "excerpt": "1757-10-22 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-148-nmd-N-2174-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "148",
+        "nmd-N-2174-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2174. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2174",
+          "locator": "Références ?",
+          "excerpt": "1778-12-19 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-148-nmd-N-2181-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "148",
+        "nmd-N-2181-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2181. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2181",
+          "locator": "Références 19 - 107",
+          "excerpt": "1779-12-17 · Parrain Bernard Deschamps-Berger"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-149-nmd-N-2208-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "149",
+        "nmd-N-2208-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2208. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2208",
+          "locator": "Références ?",
+          "excerpt": "1782-02-06 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-125-nmd-N-2255-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "125",
+        "nmd-N-2255-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2255. dates éloignées. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2255",
+          "locator": "Références ?",
+          "excerpt": "1790-06-04 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-123-nmd-N-2258-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "123",
+        "nmd-N-2258-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2258. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2258",
+          "locator": "Références 20",
+          "excerpt": "1791-09-08 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-153-nmd-N-2277-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "153",
+        "nmd-N-2277-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2277. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2277",
+          "locator": "Références 14 - 23 - 301",
+          "excerpt": "1796-09-11 · Déclarée le 18 novembre"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-161-nmd-N-2348-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "161",
+        "nmd-N-2348-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2348. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2348",
+          "locator": "Références 14 - 108 - 301",
+          "excerpt": "1804-12-23 · 2 nivose XIII"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-113-nmd-N-2678-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "113",
+        "nmd-N-2678-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2678. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2678",
+          "locator": "Références 15 - 113 - 302",
+          "excerpt": "1832-02-27 · Ondoyé à la maison"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-115-nmd-N-2746-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "115",
+        "nmd-N-2746-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2746. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2746",
+          "locator": "Références 15 - 302 - 113",
+          "excerpt": "1835-08-01 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-112-nmd-N-2775-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "112",
+        "nmd-N-2775-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2775. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2775",
+          "locator": "Références 15 - 113 - 302",
+          "excerpt": "1837-04-13 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-114-nmd-N-2811-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "114",
+        "nmd-N-2811-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2811. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2811",
+          "locator": "Références 20 - 302",
+          "excerpt": "1839-06-28 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-44-nmd-N-2961-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "44",
+        "nmd-N-2961-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2961. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2961",
+          "locator": "Références 9 - 20 - 302",
+          "excerpt": "1850-09-30 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-55-nmd-N-2998-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "55",
+        "nmd-N-2998-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 2998. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 2998",
+          "locator": "Références 9 - 302",
+          "excerpt": "1853-01-16 · Parents : cultivateur et ménagère"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-46-nmd-N-3022-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "46",
+        "nmd-N-3022-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 3022. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 3022",
+          "locator": "Références 9 - 302 - 303",
+          "excerpt": "1855-09-09 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-48-nmd-N-3116-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "48",
+        "nmd-N-3116-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 3116. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 3116",
+          "locator": "Références 303",
+          "excerpt": "1865-07-13 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-31-nmd-N-3124-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "31",
+        "nmd-N-3124-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 3124. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 3124",
+          "locator": "Références 104 - 303",
+          "excerpt": "1868-07-21 · Montfort"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-77-nmd-N-3190-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "77",
+        "nmd-N-3190-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 3190. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 3190",
+          "locator": "Références 104 - 303",
+          "excerpt": "1886-05-12 · Montfort"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-77-nmd-N-3314-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "77",
+        "nmd-N-3314-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Naissances, ligne 3314. parenté discordante ; dates éloignées. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Naissances, ligne 3314",
+          "locator": "Références 303",
+          "excerpt": "1910-05-20 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-172-nmd-M-136-epoux",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "172",
+        "nmd-M-136-epoux"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Mariages, ligne 136. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 136",
+          "locator": "Références 101 - 402",
+          "excerpt": "1694-01-03 · Contrat dotal 6E6763"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-151-nmd-M-541-epoux",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "151",
+        "nmd-M-541-epoux"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Mariages, ligne 541. parenté discordante ; âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 541",
+          "locator": "Références 15 - 21 - 112 - 302 - 402",
+          "excerpt": "1834-01-08 · Ou 1831 ?"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-152-nmd-M-541-epouse",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "152",
+        "nmd-M-541-epouse"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Mariages, ligne 541. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 541",
+          "locator": "Références 15 - 21 - 112 - 302 - 402",
+          "excerpt": "1834-01-08 · Ou 1831 ?"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-110-nmd-M-582-epouse",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "110",
+        "nmd-M-582-epouse"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Mariages, ligne 582. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 582",
+          "locator": "Références 112 - 302 - 402",
+          "excerpt": "1846-06-23 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-39-nmd-M-594-epoux",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "39",
+        "nmd-M-594-epoux"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Mariages, ligne 594. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 594",
+          "locator": "Références 302",
+          "excerpt": "1849-07-10 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-40-nmd-M-594-epouse",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "40",
+        "nmd-M-594-epouse"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Mariages, ligne 594. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 594",
+          "locator": "Références 302",
+          "excerpt": "1849-07-10 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-165-nmd-M-603-epoux",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "165",
+        "nmd-M-603-epoux"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Mariages, ligne 603. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 603",
+          "locator": "Références 112 - 302 - 402",
+          "excerpt": "1853-10-02 · Mariage avec second degré de consanguinité (ou 20/10 ?)"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-115-nmd-M-625-epouse",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "115",
+        "nmd-M-625-epouse"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Mariages, ligne 625. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Mariages, ligne 625",
+          "locator": "Références 112 - 302 - 402",
+          "excerpt": "1860-10-24 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-207-nmd-D-100-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "207",
+        "nmd-D-100-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 100. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 100",
+          "locator": "Références 20",
+          "excerpt": "1678-04-09 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-167-nmd-D-717-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "167",
+        "nmd-D-717-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 717. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 717",
+          "locator": "Références 102",
+          "excerpt": "1744-05-30 · Montfort"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-184-nmd-D-878-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "184",
+        "nmd-D-878-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 878. dates éloignées. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 878",
+          "locator": "Références 102",
+          "excerpt": "1755-06-17 · Enfant"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-141-nmd-D-936-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "141",
+        "nmd-D-936-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 936. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 936",
+          "locator": "Références 102",
+          "excerpt": "1759-05-19 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-140-nmd-D-938-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "140",
+        "nmd-D-938-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 938. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 938",
+          "locator": "Références 102",
+          "excerpt": "1759-06-04 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-186-nmd-D-1075-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "186",
+        "nmd-D-1075-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1075. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1075",
+          "locator": "Références 19 - 102",
+          "excerpt": "1776-01-16 · Dite Berger dans 103/"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-176-nmd-D-1133-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "176",
+        "nmd-D-1133-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1133. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1133",
+          "locator": "Références 19 - 102",
+          "excerpt": "1783-07-03 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-198-nmd-D-1261-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "198",
+        "nmd-D-1261-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1261. dates éloignées. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1261",
+          "locator": "Références 102",
+          "excerpt": "1809-06-14 · 2 jours 1/2"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-113-nmd-D-1523-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "113",
+        "nmd-D-1523-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1523. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1523",
+          "locator": "Références 15 - 21 - 103 - 302",
+          "excerpt": "1834-08-07 · 2 ans et 5 mois (ou 17 août ?) -Montfort"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-112-nmd-D-1560-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "112",
+        "nmd-D-1560-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1560. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1560",
+          "locator": "Références 15 - 21 - 103 - 302",
+          "excerpt": "1837-04-20 · 7 jours - Lieu dit La Vigne du Séminaire"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-146-nmd-D-1598-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "146",
+        "nmd-D-1598-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1598. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1598",
+          "locator": "Références 20 - 302",
+          "excerpt": "1841-07-31 · Née aux Chapelles (ou 55 ans ?)"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-148-nmd-D-1610-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "148",
+        "nmd-D-1610-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1610. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1610",
+          "locator": "Références 302",
+          "excerpt": "1847-04-08 · Pensionné"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-110-nmd-D-1613-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "110",
+        "nmd-D-1613-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1613. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1613",
+          "locator": "Références 302",
+          "excerpt": "1848-07-06 · Date incertaine 10 juillet ?"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-150-nmd-D-1624-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "150",
+        "nmd-D-1624-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1624. parenté discordante ; âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1624",
+          "locator": "Références 1 - 302",
+          "excerpt": "1853-03-23 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-149-nmd-D-1628-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "149",
+        "nmd-D-1628-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1628. parenté discordante ; âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1628",
+          "locator": "Références 1 - 302",
+          "excerpt": "1854-01-11 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-115-nmd-D-1736-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "115",
+        "nmd-D-1736-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1736. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1736",
+          "locator": "Références 104 - 303",
+          "excerpt": "1872-05-05 · Montfort - Marie Charvay nommée par erreur Mélanie"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-163-nmd-D-1737-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "163",
+        "nmd-D-1737-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1737. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1737",
+          "locator": "Références 3 - 104 - 303",
+          "excerpt": "1872-06-17 · Montfort"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-151-nmd-D-1783-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "151",
+        "nmd-D-1783-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1783. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1783",
+          "locator": "Références 303",
+          "excerpt": "1884-10-18 · "
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-161-nmd-D-1789-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "161",
+        "nmd-D-1789-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1789. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1789",
+          "locator": "Références 104 - 303",
+          "excerpt": "1887-01-22 · Montfort - Dite Marie-Josephte dans 303/"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "identity-164-nmd-D-1796-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "164",
+        "nmd-D-1796-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1796. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1796",
+          "locator": "Références 104 - 303",
+          "excerpt": "1890-02-19 · Montfort"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-39-nmd-D-1885-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "39",
+        "nmd-D-1885-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1885. parenté discordante. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1885",
+          "locator": "Références 104 - 303",
+          "excerpt": "1905-09-04 · Montfort"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "identity-40-nmd-D-1912-sujet",
+      "kind": "identity",
+      "title": "Même personne ou homonymes ?",
+      "people": [
+        "40",
+        "nmd-D-1912-sujet"
+      ],
+      "detail": "Nom comparable dans Arbre DB et dans Décès, ligne 1912. âge discordant. Aucun rapprochement appliqué.",
+      "action": "Comparer les parents, conjoints, dates et pièces ; noter pourquoi le rapprochement est retenu ou rejeté.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1912",
+          "locator": "Références 116 - 403",
+          "excerpt": "1909-10-16 · "
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "coherence-135-parent_decede",
+      "kind": "parentage",
+      "title": "Cohérence de la fiche à vérifier",
+      "people": [
+        "135"
+      ],
+      "detail": "mother ID 168 mort le 1711-12-02, naissance de l’enfant le 1723-07-11",
+      "action": "Vérifier la filiation et la chronologie dans les sources. Un signalement automatique ne prouve pas une erreur.",
+      "sources": [
+        {
+          "title": "Arbre DB",
+          "locator": "ID 135"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "coherence-151-parent_decede",
+      "kind": "parentage",
+      "title": "Cohérence de la fiche à vérifier",
+      "people": [
+        "151"
+      ],
+      "detail": "father ID 137 mort le 1798-01-01, naissance de l’enfant le 1801-09-13",
+      "action": "Vérifier la filiation et la chronologie dans les sources. Un signalement automatique ne prouve pas une erreur.",
+      "sources": [
+        {
+          "title": "Arbre DB",
+          "locator": "ID 151"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "local-marie-josephte-198",
+      "kind": "date",
+      "title": "Marie-Josephte : décès infantile en 1809 ou décès en 1887 ?",
+      "people": [
+        "198",
+        "161",
+        "nmd-D-1261-sujet"
+      ],
+      "detail": "DB 198 : naissance le 11 juin 1809, décès le 22 janvier 1887. NMD Décès ligne 1261 : décès le 14 juin 1809, deux jours et demi, mêmes parents. Le décès DB est identique à celui de la sœur DB 161.",
+      "action": "Comparer les actes originaux et vérifier un éventuel enfant homonyme ; conserver les valeurs DB en attendant.",
+      "sources": [
+        {
+          "title": "NMD — Décès, ligne 1261",
+          "locator": "Références 102",
+          "excerpt": "1809-06-14 · 2 jours 1/2"
+        }
+      ],
+      "severity": "prioritaire"
+    },
+    {
+      "id": "local-jacky-1",
+      "kind": "date",
+      "title": "Jacky : jour de naissance à vérifier",
+      "people": [
+        "1"
+      ],
+      "detail": "Le jour de naissance indiqué dans Arbre DB reste à confirmer.",
+      "action": "Vérifier l’acte de naissance, conserver Arbre DB en attendant.",
+      "sources": [
+        {
+          "title": "Arbre DB",
+          "locator": "ID 1"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-posthumes-182-183",
+      "kind": "parentage",
+      "title": "Claudia et Martine : commentaire de filiation à préciser",
+      "people": [
+        "182",
+        "183",
+        "170",
+        "172"
+      ],
+      "detail": "La note DB parle d’une mère déjà décédée en 1709, mais celle-ci est donnée décédée en 1741. Le père meurt en novembre 1708 ; une naissance posthume en février 1709 est possible.",
+      "action": "Contrôler les actes et corriger la formulation de la note avant de conclure à une filiation impossible.",
+      "sources": [
+        {
+          "title": "Arbre DB",
+          "locator": "IDs 170, 172, 182, 183"
+        }
+      ],
+      "severity": "controle"
+    },
+    {
+      "id": "local-dispense-164-165",
+      "kind": "parentage",
+      "title": "Dispense de consanguinité : ascendance de Maximin à compléter",
+      "people": [
+        "164",
+        "165"
+      ],
+      "detail": "La dispense du second degré égal est transcrite dans DB. Les parents de Maximin ne sont pas renseignés ; le degré et les ancêtres communs ne sont pas encore vérifiables.",
+      "action": "Lire la dispense et retrouver les parents de Maximin. Aucun coefficient génétique n’est déduit.",
+      "sources": [
+        {
+          "title": "Arbre DB",
+          "locator": "IDs 164, 165"
+        }
+      ],
+      "severity": "controle"
+    }
+  ]
+}

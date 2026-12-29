@@ -3,21 +3,22 @@ const { test } = require('node:test');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
-const { DEFAULT_DATA_SOURCES, parseDataSources } = require('../backend/data-sources');
+const { DEFAULT_DATA_SOURCES, parseDataSources, isReadOnlySource } = require('../backend/data-sources');
 const { createServer } = require('../scripts/serve');
 const { checkSite } = require('../scripts/check-site');
 
 test('legacy Render paths resolve to the relocated datasets', () => {
+  const originalSources = DEFAULT_DATA_SOURCES.filter(source => !isReadOnlySource(source));
   assert.deepEqual(parseDataSources(), DEFAULT_DATA_SOURCES);
-  assert.deepEqual(parseDataSources('principal:index/data_db.json,racine:data_db.json'), DEFAULT_DATA_SOURCES);
-  assert.deepEqual(parseDataSources('principal:deschampsberger/index/data_db.json,racine:data_db.json'), DEFAULT_DATA_SOURCES);
+  assert.deepEqual(parseDataSources('principal:index/data_db.json,racine:data_db.json'), originalSources);
+  assert.deepEqual(parseDataSources('principal:deschampsberger/index/data_db.json,racine:data_db.json'), originalSources);
   assert.deepEqual(parseDataSources('', ['data_db.json', 'index/data_db.json']), DEFAULT_DATA_SOURCES);
-  assert.deepEqual(parseDataSources('principal:site/data/principal.json,racine:site/data/racine.json'), DEFAULT_DATA_SOURCES);
+  assert.deepEqual(parseDataSources('principal:site/data/principal.json,racine:site/data/racine.json'), originalSources);
   assert.deepEqual(parseDataSources('bad:../../backend/.env'), []);
 });
 
 test('the published site has valid assets, relationships and matching save paths', () => {
-  assert.equal(checkSite().sources, 2);
+  assert.equal(checkSite().sources, 3);
 });
 
 test('the local server serves only site/ and saves each source independently', async t => {
@@ -50,8 +51,9 @@ test('the local server serves only site/ and saves each source independently', a
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ source: source.id, data })
     });
-    assert.equal(response.status, 200);
-    assert.deepEqual(await (await fetch(`${baseUrl}/data/${source.id}.json`)).json(), data);
+    assert.equal(response.status, isReadOnlySource(source) ? 403 : 200);
+    assert.deepEqual(await (await fetch(`${baseUrl}/data/${source.id}.json`)).json(),
+      isReadOnlySource(source) ? [{ id: source.id }] : data);
   }
   const unknownSource = await fetch(`${baseUrl}/api/family-data`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -70,7 +72,7 @@ test('GitHub saves use only the relocated source path with legacy Render setting
   let saveHandler;
   const app = {
     use() {}, options() {}, get() {}, listen() {},
-    post(_url, ...handlers) { saveHandler = handlers.at(-1); }
+    post(url, ...handlers) { if (url === '/api/family-data') saveHandler = handlers.at(-1); }
   };
   const express = Object.assign(() => app, { json: () => () => {} });
   class Octokit {
@@ -97,17 +99,18 @@ test('GitHub saves use only the relocated source path with legacy Render setting
     __dirname: path.resolve(__dirname, '../backend'), Buffer, console,
     process: { env: {
       GITHUB_TOKEN: 'test-only', GITHUB_OWNER: 'test', GITHUB_REPO: 'test',
-      DATA_SOURCES: 'principal:index/data_db.json,racine:data_db.json'
+      DATA_SOURCES: 'principal:index/data_db.json,racine:data_db.json,montfort:site/data/montfort.json'
     } },
     require(name) {
       if (name === 'express') return express;
       if (name === '@octokit/rest') return { Octokit };
       if (name === 'dotenv') return { config() {} };
       if (name === './data-sources') return require('../backend/data-sources');
+      if (name === './research-journal') return require('../backend/research-journal');
       return require(name);
     }
   });
-  for (const source of DEFAULT_DATA_SOURCES) {
+  for (const source of DEFAULT_DATA_SOURCES.filter(source => !isReadOnlySource(source))) {
     const data = [{ id: source.id, data: { 'first name': 'Test' } }];
     let result;
     await saveHandler({ body: { source: source.id, data } }, {
@@ -121,4 +124,12 @@ test('GitHub saves use only the relocated source path with legacy Render setting
     assert.deepEqual(JSON.parse(tree[0].content), data);
     assert.equal(fetchedPaths.at(-1), source.path);
   }
+  const previousWrites = writtenTrees.length;
+  let status;
+  await saveHandler({ body: { source: 'montfort', data: [{ id: 'do-not-save' }] } }, {
+    status(value) { status = value; return this; },
+    json(value) { assert.match(value.error, /read-only/); }
+  });
+  assert.equal(status, 403);
+  assert.equal(writtenTrees.length, previousWrites);
 });

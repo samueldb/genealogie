@@ -2,7 +2,8 @@ const express = require('express');
 const path = require('path');
 const { Octokit } = require('@octokit/rest');
 const dotenv = require('dotenv');
-const { normalizeSourceId, parseDataSources } = require('./data-sources');
+const { normalizeSourceId, parseDataSources, isReadOnlySource } = require('./data-sources');
+const { JOURNAL_PATH, updateJournal } = require('./research-journal');
 
 const localEnvPath = path.join(__dirname, '.env');
 dotenv.config({ path: localEnvPath });
@@ -46,6 +47,11 @@ app.use((req, res, next) => {
 app.options('/api/family-data', (req, res) => {
   res.sendStatus(204);
 });
+app.options('/api/research-notes', (req, res) => res.sendStatus(204));
+app.get('/api/research-notes', async (req, res) => {
+  try {res.json(await fetchCurrentDataset(GITHUB_BRANCH, {id: 'research-notes', path: JOURNAL_PATH}));}
+  catch {res.status(502).json({error: 'Unable to read research journal'});}
+});
 
 app.get('/health', (req, res) => {
   res.json({
@@ -70,6 +76,9 @@ app.post('/api/family-data', ensureAuthorizedRequest, async (req, res) => {
     if (!source) {
       return res.status(400).json({ error: 'Unknown data source.' });
     }
+    if (isReadOnlySource(source)) {
+      return res.status(403).json({ error: 'This compiled source is read-only.' });
+    }
 
     const commitSha = await commitDataset(payload.data, source);
     res.json({ success: true, commit: commitSha });
@@ -82,6 +91,16 @@ app.post('/api/family-data', ensureAuthorizedRequest, async (req, res) => {
       return res.status(409).json({ error: 'Repository reference is out of date. Retry the save.' });
     }
     res.status(500).json({ error: 'Unable to save dataset.' });
+  }
+});
+
+app.post('/api/research-notes', ensureAuthorizedRequest, async (req, res) => {
+  try {
+    let result;
+    await commitDataset(req.body, {id: 'research-notes', path: JOURNAL_PATH, onUpdated: value => {result = value;}});
+    res.json({entry: result.entry, revision: result.journal.revision});
+  } catch (error) {
+    res.status(error.status === 409 || error.status === 422 ? 409 : error.status === 400 ? 400 : 500).json({error: error.message, current: error.current});
   }
 });
 
@@ -102,7 +121,6 @@ function resolveDataSource(sourceId) {
 }
 
 async function commitDataset(dataset, source) {
-  const normalizedContent = formatDataset(dataset);
   const latestRef = await octokit.git.getRef({
     owner: GITHUB_OWNER,
     repo: GITHUB_REPO,
@@ -111,6 +129,12 @@ async function commitDataset(dataset, source) {
 
   const latestCommitSha = latestRef.data.object.sha;
   const currentDataset = await fetchCurrentDataset(latestCommitSha, source);
+  if (source.id === 'research-notes') {
+    const result = updateJournal(currentDataset, dataset);
+    dataset = result.journal;
+    source.onUpdated(result);
+  }
+  const normalizedContent = formatDataset(dataset);
   const commitData = await octokit.git.getCommit({
     owner: GITHUB_OWNER,
     repo: GITHUB_REPO,
@@ -132,7 +156,7 @@ async function commitDataset(dataset, source) {
     tree: treeEntries
   });
 
-  const message = buildCommitMessage(currentDataset, dataset, source);
+  const message = source.id === 'research-notes' ? 'Documente une décision de recherche généalogique' : buildCommitMessage(currentDataset, dataset, source);
   const author = {
     name: COMMIT_AUTHOR_NAME,
     email: COMMIT_AUTHOR_EMAIL,
@@ -181,7 +205,7 @@ async function fetchCurrentDataset(ref, source) {
 
     const content = await readGitHubFileContent(response.data, filePath, ref);
     const parsed = JSON.parse(content);
-    return Array.isArray(parsed) ? parsed : [];
+    return source.id === 'research-notes' ? parsed : Array.isArray(parsed) ? parsed : [];
   } catch (error) {
     if (error.status === 404) {
       return [];

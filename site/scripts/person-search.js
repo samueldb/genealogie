@@ -1,13 +1,13 @@
 import { knownPeople, personName, lifeDates, searchPeople } from "./people.js"
 
-export function setupPersonSearch({container, getData, onSelect}) {
+export function setupPersonSearch({container, getData, onSelect, recordLabel = "personnes"}) {
   if (!container) return
   container.innerHTML = `
     <div class="search-card">
       <div class="search-card__header">
         <span class="search-card__eyebrow">Navigation rapide</span>
         <div class="search-card__title">Rechercher une personne</div>
-        <div class="search-card__subtitle">Prénom, nom ou année de naissance</div>
+        <div class="search-card__subtitle">Prénom, nom ou année</div>
       </div>
       <div class="search-card__input-row">
         <svg class="search-card__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
@@ -31,6 +31,7 @@ export function setupPersonSearch({container, getData, onSelect}) {
   let matches = []
   let activeIndex = -1
   let isOpen = false
+  const datasetSummary = () => `${knownPeople(getData()).length} ${recordLabel} dans cette source`
 
   const close = () => {
     isOpen = false
@@ -43,7 +44,7 @@ export function setupPersonSearch({container, getData, onSelect}) {
     close()
     input.value = ""
     clear.hidden = true
-    count.textContent = `${knownPeople(getData()).length} personnes dans cet arbre`
+    count.textContent = datasetSummary()
     input.blur()
     onSelect(person.id)
   }
@@ -69,7 +70,7 @@ export function setupPersonSearch({container, getData, onSelect}) {
     empty.classList.toggle("is-hidden", matches.length > 0)
     count.textContent = input.value.trim()
       ? `${matches.length} résultat${matches.length > 1 ? "s" : ""}`
-      : `${knownPeople(getData()).length} personnes dans cet arbre`
+      : datasetSummary()
     container.querySelector(".search-card__results-heading").textContent = matches.length > 50
       ? "50 premières personnes · précisez votre recherche" : "Choisissez une personne"
     matches.slice(0, 50).forEach((person, index) => {
@@ -117,6 +118,6 @@ export function setupPersonSearch({container, getData, onSelect}) {
   })
   document.addEventListener("pointerdown", event => { if (!container.contains(event.target)) close() })
   dropdown.addEventListener("wheel", event => event.stopPropagation())
-  count.textContent = `${knownPeople(getData()).length} personnes dans cet arbre`
+  count.textContent = datasetSummary()
   return {close}
 }

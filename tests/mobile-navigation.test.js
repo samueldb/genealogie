@@ -54,6 +54,14 @@ test('unknown dates and deceased people get unambiguous result subtitles', async
   assert.equal(lifeDates({data: {birthday: '1868-07-21', lastday: '1938-06-18'}}), '1868 – 1938');
 });
 
+test('provisional records can be searched by act year without claiming a birth date', async () => {
+  const { lifeDates, searchPeople } = await helpers;
+  const record = person('nmd-N-1-sujet', 'Marie', 'Vivet');
+  record.study = { event_type: 'N', event_date: { value: '1720-08-15' } };
+  assert.equal(lifeDates(record), 'Naissance / baptême en 1720 · fiche provisoire');
+  assert.deepEqual(searchPeople([record], 'Vivet 1720'), [record]);
+});
+
 test('siblings include full and half siblings, deduplicated and ordered by birth', async () => {
   const { familyOf } = await helpers;
   const mother = person(1, 'Anne', 'Parent');

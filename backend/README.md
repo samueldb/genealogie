@@ -21,10 +21,14 @@ Copier `backend/.env.example` vers `backend/.env`, puis renseigner les variables
 Sans configuration explicite des sources, les chemins sont :
 
 ```text
-principal:site/data/principal.json,racine:site/data/racine.json
+principal:site/data/principal.json,racine:site/data/racine.json,montfort:site/data/montfort.json
 ```
 
 Le navigateur envoie uniquement l’identifiant de source ; le serveur choisit le chemin autorisé. `GET /health` expose les sources effectivement configurées pour vérifier le déploiement.
+
+`montfort` est une source compilée en consultation. Une tentative de sauvegarde renvoie HTTP 403, même si elle figure dans `DATA_SOURCES`. Sa régénération est documentée dans le README principal ; les deux arbres d’origine restent éditables.
+
+Le journal de recherche dispose de routes séparées : `GET /api/research-notes` lit la version courante ; `POST /api/research-notes`, avec la même authentification que les arbres, met à jour un dossier dans `site/data/research-notes.json`. Le corps contient `entry` et `expectedRevision` (révision du dossier). Le serveur valide le contenu, conserve l’historique et refuse HTTP 409 si ce dossier a changé ; une mise à jour concurrente du Git reste également protégée par `updateRef` sans force. Les données des arbres ne sont pas écrites par cette route. La prérequête CORS est prise en charge.
 
 ## Exécution
 
@@ -46,7 +50,7 @@ Le point d’entrée reste `backend/server.js` et la commande de démarrage rest
 Mettre les variables à jour avec :
 
 ```text
-DATA_SOURCES=principal:site/data/principal.json,racine:site/data/racine.json
+DATA_SOURCES=principal:site/data/principal.json,racine:site/data/racine.json,montfort:site/data/montfort.json
 DEFAULT_DATA_SOURCE=principal
 ```
 

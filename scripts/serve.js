@@ -1,7 +1,8 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { normalizeSourceId, parseDataSources } = require('../backend/data-sources');
+const { normalizeSourceId, parseDataSources, isReadOnlySource } = require('../backend/data-sources');
+const { JOURNAL_PATH, updateJournal } = require('../backend/research-journal');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const MAX_BODY_SIZE = 5 * 1024 * 1024;
@@ -28,10 +29,34 @@ function createServer({ rootDir = ROOT_DIR } = {}) {
   if (!sources.length || !sources.some(source => source.id === defaultSourceId)) {
     throw new Error('Invalid data source configuration.');
   }
+  let journalQueue = Promise.resolve();
 
   return http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
+      if (url.pathname === '/api/research-notes' && req.method === 'GET') {
+        return sendJson(res, 200, JSON.parse(await fs.promises.readFile(path.join(rootDir, JOURNAL_PATH), 'utf8')));
+      }
+      if (url.pathname === '/api/research-notes' && req.method === 'POST') {
+        let body = '';
+        for await (const chunk of req) {
+          body += chunk;
+          if (Buffer.byteLength(body) > 100000) return sendJson(res, 413, { error: 'Note too large' });
+        }
+        let payload;
+        try {payload = JSON.parse(body);} catch {return sendJson(res, 400, { error: 'Invalid JSON' });}
+        const operation = journalQueue.then(async () => {
+          const file = path.join(rootDir, JOURNAL_PATH);
+          const current = JSON.parse(await fs.promises.readFile(file, 'utf8'));
+          const {journal, entry} = updateJournal(current, payload);
+          const temporary = `${file}.tmp`;
+          await fs.promises.writeFile(temporary, JSON.stringify(journal, null, 2) + '\n');
+          await fs.promises.rename(temporary, file);
+          return { entry, revision: journal.revision };
+        });
+        journalQueue = operation.catch(() => {});
+        try {return sendJson(res, 200, await operation);} catch (error) {return sendJson(res, error.status || 500, {error: error.message, current: error.current});}
+      }
       if (url.pathname === '/api/family-data' && req.method === 'OPTIONS') {
         res.writeHead(204, {
           'Access-Control-Allow-Origin': '*',
@@ -60,6 +85,7 @@ function createServer({ rootDir = ROOT_DIR } = {}) {
         const sourceId = normalizeSourceId(payload.source) || defaultSourceId;
         const source = sources.find(item => item.id === sourceId);
         if (!source) return sendJson(res, 400, { error: 'Unknown data source' });
+        if (isReadOnlySource(source)) return sendJson(res, 403, { error: 'This compiled source is read-only' });
         await fs.promises.writeFile(path.join(rootDir, source.path), JSON.stringify(payload.data, null, 2), 'utf8');
         return sendJson(res, 200, { success: true });
       }
@@ -88,7 +114,7 @@ function createServer({ rootDir = ROOT_DIR } = {}) {
 
       // Local editing saves locally; published HTML keeps its Render configuration.
       let contents = await fs.promises.readFile(filePath);
-      if (filePath === path.join(siteDir, 'index.html')) {
+      if (['index.html', 'atelier.html'].some(file => filePath === path.join(siteDir, file))) {
         contents = contents.toString().replace('</head>',
           '<script>window.GENEA_API_CONFIG = {baseUrl: "", apiKey: ""};</script>\n</head>');
       }
