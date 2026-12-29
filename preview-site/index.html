@@ -79,11 +79,9 @@
         }
     </style>
     <link rel="stylesheet" href="styles/mobile.css">
+    <link rel="stylesheet" href="styles/research.css">
+    <script src="scripts/api-config.js"></script>
     <script>
-        window.GENEA_API_CONFIG = window.GENEA_API_CONFIG || {
-            baseUrl: "https://genealogie.onrender.com",
-            apiKey: "mon_token_pour_ajouter_des_personnes_pls_dont_hack"
-        };
         window.GENEA_DATA_SOURCES = window.GENEA_DATA_SOURCES || [
             {
                 id: "principal",
@@ -97,6 +95,13 @@
                 label: "Généalogie Montfortaine",
                 dataUrl: "data/racine.json",
                 editable: true
+            },
+            {
+                id: "montfort",
+                label: "Montfort — population documentée",
+                dataUrl: "data/montfort.json",
+                editable: false,
+                description: "Compilation en consultation : fiches provisoires, présence au hameau à vérifier selon les sources."
             }
         ];
     </script>
@@ -119,7 +124,9 @@
                 </aside>
                 <div class="tree-view-area">
                     <div class="tree-view-toggle" role="group" aria-label="Mode de visualisation">
+                        <a class="research-link" href="atelier.html">Dossiers de recherche</a>
                         <button type="button" class="tree-view-toggle__button mobile-family-tab" data-tree-view="family">Les proches</button>
+                        <button type="button" class="tree-view-toggle__button" data-tree-view="global">Arbre global</button>
                         <button type="button" class="tree-view-toggle__button is-active" data-tree-view="tree">Arbre familial</button>
                         <button type="button" class="tree-view-toggle__button" data-tree-view="chronology">Frise de vie</button>
                     </div>
@@ -127,6 +134,7 @@
                     <div class="mobile-tree-tools"><span>Glissez pour explorer · pincez pour zoomer</span><button type="button" id="CenterTreeButton">Recentrer</button></div>
                     <div id="FamilyChart" class="f3" style="width:100%;margin:auto;background-color:rgb(248 250 252);"></div>
                     <section id="ChronologyTree" class="chronology-tree is-hidden" aria-label="Frise chronologique verticale de l'arbre"></section>
+                    <section id="GlobalTree" class="global-tree is-hidden" aria-label="Arbre de toute la population"></section>
                 </div>
             </div>
         </section>
@@ -136,6 +144,7 @@
                 <div id="RecherchePersonne"></div>
             </div>
             <div id="EditPanel">
+                <div id="ResearchPersonNotes"></div>
                 <div id="EditPanelFormHost"></div>
                 <div id="SaveDataStatus" class="save-status" aria-live="polite"></div>
             </div>

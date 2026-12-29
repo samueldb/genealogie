@@ -1709,3 +1709,9 @@
     white-space: nowrap;
   }
 }
+.data-source-description {
+  margin: 8px 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}

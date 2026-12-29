@@ -26,6 +26,11 @@ export function lifeDates(person) {
   if (birth && death) return `${birth} – ${death}`
   if (birth) return `Naissance en ${birth}`
   if (death) return `Décès en ${death}`
+  const eventYear = dateYear(person?.study?.event_date?.value)
+  if (eventYear) {
+    const event = {N: "Naissance / baptême", M: "Mariage", D: "Décès / sépulture"}[person.study.event_type] || "Acte"
+    return `${event} en ${eventYear} · fiche provisoire`
+  }
   return "Dates non renseignées"
 }
 
@@ -33,7 +38,7 @@ export function searchPeople(dataset, query = "") {
   const tokens = normalizeSearch(query).split(/\s+/).filter(Boolean)
   return knownPeople(dataset).map(person => {
     const name = normalizeSearch(personName(person))
-    const searchable = normalizeSearch(`${personName(person)} ${person.data.birthday || ""} ${person.data.lastday || ""}`)
+    const searchable = normalizeSearch(`${personName(person)} ${person.data.birthday || ""} ${person.data.lastday || ""} ${person.study?.event_date?.value || ""}`)
     return { person, name, searchable }
   }).filter(item => tokens.every(token => item.searchable.includes(token) || item.searchable.replace(/ /g, "").includes(token)))
     .sort((a, b) => {

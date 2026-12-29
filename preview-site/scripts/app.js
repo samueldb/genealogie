@@ -2,6 +2,9 @@ import { setupTimeline } from "./timeline.js"
 import { setupChronologyTree } from "./chronology-tree.js"
 import { setupPersonSearch } from "./person-search.js"
 import { setupMobileFamily } from "./mobile-family.js"
+import { setupGlobalTree } from "./global-tree.js"
+import { loadResearchStore, OPEN_STATUSES } from "./research-state.js"
+import { renderPersonResearch } from "./research-panel.js"
 
 const FAMILY_CHART_SELECTOR = "#FamilyChart"
 const FAMILY_CHART_BOTTOM_PADDING = 16
@@ -24,6 +27,13 @@ const DEFAULT_DATA_SOURCES = [
     label: "Généalogie Montfortaine",
     dataUrl: "data/racine.json",
     editable: true
+  },
+  {
+    id: "montfort",
+    label: "Montfort — population documentée",
+    dataUrl: "data/montfort.json",
+    editable: false,
+    description: "Compilation en consultation : fiches provisoires, présence au hameau à vérifier selon les sources."
   }
 ]
 
@@ -122,6 +132,7 @@ function getConfiguredDataSources() {
       label: typeof source?.label === "string" && source.label.trim() ? source.label.trim() : source?.id,
       dataUrl: typeof source?.dataUrl === "string" && source.dataUrl.trim() ? source.dataUrl.trim() : "",
       editable: source?.editable !== false,
+      description: typeof source?.description === "string" ? source.description : "",
       default: source?.default === true
     }))
     .filter(source => {
@@ -161,6 +172,8 @@ function getActiveDataSource() {
 function renderDataSourceSelector(activeSource) {
   const container = document.getElementById("DataSourceSelector")
   if (!container) return
+  const researchLink = document.querySelector(".tree-view-toggle a.research-link")
+  if (researchLink) researchLink.href = `atelier.html?source=${encodeURIComponent(activeSource.id)}`
 
   const sources = getConfiguredDataSources()
   if (sources.length <= 1) {
@@ -177,6 +190,7 @@ function renderDataSourceSelector(activeSource) {
       <span class="data-source-selector__label">Source</span>
       <select class="data-source-selector__select" aria-label="Source de données">${options}</select>
     </label>
+    ${activeSource.description ? `<p class="data-source-description">${escapeHtml(activeSource.description)}</p>` : ""}
   `
 
   const select = container.querySelector("select")
@@ -242,14 +256,18 @@ function warmUpPersistenceBackend() {
       let mobileFamily = null
       let mobileView = "family"
       let currentChartSpacingMode = null
+      let globalTree = null
+      let researchStore = null
+      let currentMainView = "tree"
 
       const f3Chart = f3.createChart('#FamilyChart', data)
               .setTransitionTime(100)
               .setCardXSpacing(DESKTOP_CARD_SPACING.x)
               .setCardYSpacing(DESKTOP_CARD_SPACING.y)
 
-      const initialMainId = 31
-      const initialMainDatum = data.find(person => person.id === initialMainId)
+      const pageParams = new URLSearchParams(window.location.search)
+      const initialMainId = pageParams.get("person") || 31
+      const initialMainDatum = data.find(person => String(person.id) === String(initialMainId))
       if (initialMainDatum) {
         f3Chart.updateMainId(initialMainDatum.id)
         currentPanelPersonId = initialMainDatum.id
@@ -259,9 +277,14 @@ function warmUpPersistenceBackend() {
         .setCardDisplay([
           d => `${truncateFirstWords(d.data["first name"])}`.trim() ,
           d => `${d.data["last name"]}`.trim(),
-          d => formatDateLine("Naissance", d.data["birthday"]),
+          d => d.study?.event_date ? formatDateLine("Acte", d.study.event_date.raw) : formatDateLine("Naissance", d.data["birthday"]),
           //d => formatDateLine("Mariage", d.data["weddingday"]),
-          d => formatDateLine("Décès", d.data["lastday"])
+          d => d.study?.event_date ? "Fiche provisoire" : formatDateLine("Décès", d.data["lastday"]),
+          d => {
+            const key = dataSource.id === "racine" ? `racine:${d.id}` : String(d.id)
+            const count = researchStore?.cases().filter(item => item.people.includes(key) && OPEN_STATUSES.has(item.status)).length || 0
+            return count ? `? ${count} question${count > 1 ? "s" : ""} à vérifier` : ""
+          }
         ])
         .setOnCardClick(handleCardClick)
 
@@ -287,8 +310,10 @@ function warmUpPersistenceBackend() {
                timeline?.update()
                chronologyTree?.update()
                mobileFamily?.update()
+               globalTree?.update()
+               updateResearchPanel()
              })
-        // .setNoEdit()  // if you want to just see info form
+      if (!canPersistData) f3EditTree.setNoEdit()
       setupEditPanel()
       mobileProfilePanel = setupMobileProfilePanel()
       setupResponsiveChartSpacing()
@@ -302,9 +327,11 @@ function warmUpPersistenceBackend() {
       setupPersonSearch({
         container: document.getElementById("RecherchePersonne"),
         getData: getCurrentDataset,
+        recordLabel: dataSource.id === "montfort" ? "fiches" : "personnes",
         onSelect: personId => updateTreeWithNewMainPerson(personId, true)
       })
       document.getElementById("CenterTreeButton")?.addEventListener("click", () => {
+        if (currentMainView === "global") {globalTree?.focus(); return}
         updateFamilyTree({tree_position: "main_to_middle", scale: 0.95})
       })
 
@@ -323,7 +350,27 @@ function warmUpPersistenceBackend() {
         getActivePersonId: () => currentPanelPersonId || f3Chart.getMainDatum()?.id,
         onPersonSelect: personId => updateTreeWithNewMainPerson(personId, true)
       })
-      setupTreeViewToggle(chronologyTree)
+      globalTree = setupGlobalTree({
+        container: document.getElementById("GlobalTree"), getData: getCurrentDataset,
+        getSelectedId: () => currentPanelPersonId,
+        getCases: () => (researchStore?.cases() || []).filter(item => dataSource.id === "racine" ? item.people.some(id => id.startsWith("racine:")) : !item.people.some(id => id.startsWith("racine:"))).map(item => dataSource.id === "racine" ? {...item, people: item.people.map(id => id.replace(/^racine:/, ""))} : item),
+        onSelect: id => updateTreeWithNewMainPerson(id, false)
+      })
+      setupTreeViewToggle()
+      loadResearchStore().then(store => {
+        researchStore = store
+        store.subscribe(() => {
+          updateResearchPanel()
+          if (currentMainView === "global") globalTree.update()
+          else if (currentMainView === "tree") updateFamilyTree({initial: false})
+        })
+        updateResearchPanel()
+        if (currentMainView === "global") globalTree.update()
+        else updateFamilyTree({initial: false})
+      }).catch(error => {
+        const container = document.getElementById("ResearchPersonNotes")
+        if (container) container.textContent = `Journal de recherche indisponible : ${error.message}`
+      })
 
       if (typeof f3Chart.setAfterUpdate === "function") {
         f3Chart.setAfterUpdate(() => {
@@ -340,6 +387,13 @@ function warmUpPersistenceBackend() {
       mobileFamily?.update()
       timeline?.update()
       chronologyTree?.update()
+      updateResearchPanel()
+      if (pageParams.get("view") === "global" || dataSource.id === "montfort") setMainView("global")
+
+      function updateResearchPanel() {
+        const person = getCurrentDataset().find(person => String(person.id) === String(currentPanelPersonId))
+        if (person) renderPersonResearch(document.getElementById("ResearchPersonNotes"), person, researchStore, dataSource.id)
+      }
 
       function handleCardClick(e, d) {
         const datum = d?.data || d
@@ -360,6 +414,8 @@ function warmUpPersistenceBackend() {
           f3EditTree.open(datum)
           mobileProfilePanel?.sync()
           chronologyTree?.update()
+          globalTree?.update()
+          updateResearchPanel()
         }
       }
 
@@ -371,8 +427,11 @@ function warmUpPersistenceBackend() {
           }
           f3Chart.updateMainId(target.id)
           currentPanelPersonId = target.id
+          const locationUrl = new URL(window.location.href)
+          locationUrl.searchParams.set("person", String(target.id))
+          window.history.replaceState(null, "", locationUrl)
           const tree_position = shouldCenter || isMobileLayout() ? 'main_to_middle' : 'inherit'
-          if (!chronologyTree?.isChronologyVisible()) {
+          if (!chronologyTree?.isChronologyVisible() && currentMainView !== "global") {
             updateFamilyTree({tree_position})
           }
           const currentMain = f3Chart.getMainDatum()
@@ -384,6 +443,8 @@ function warmUpPersistenceBackend() {
             document.querySelector(".mobile-family__name")?.focus({preventScroll: true})
           }
           chronologyTree?.update()
+          globalTree?.update({center: shouldCenter && currentMainView === "global"})
+          updateResearchPanel()
         }
 
         function updateFamilyTree(props = {}) {
@@ -398,7 +459,7 @@ function warmUpPersistenceBackend() {
           const mobile = isMobileLayout()
           document.body.dataset.mobileView = mobile ? mobileView : "desktop"
           document.querySelectorAll("[data-tree-view]").forEach(button => {
-            const activeView = mobile ? mobileView : chronologyTree?.isChronologyVisible() ? "chronology" : "tree"
+            const activeView = currentMainView === "global" ? "global" : mobile ? mobileView : chronologyTree?.isChronologyVisible() ? "chronology" : "tree"
             const active = button.dataset.treeView === activeView
             button.classList.toggle("is-active", active)
             button.setAttribute("aria-pressed", String(active))
@@ -543,28 +604,44 @@ function warmUpPersistenceBackend() {
           return {sync, openPeek, openExpanded, collapse}
         }
 
-        function setupTreeViewToggle(chronology) {
+        function setupTreeViewToggle() {
           const buttons = Array.from(document.querySelectorAll("[data-tree-view]"))
           buttons.forEach(button => {
             button.addEventListener("click", () => {
               const view = button.dataset.treeView
-              if (isMobileLayout()) {
-                mobileView = view === "family" ? "family" : "tree"
-                chronology.showTree()
-                mobileProfilePanel?.collapse()
-              } else if (view === "chronology") {
-                chronology.showChronology()
-              } else {
-                chronology.showTree()
-              }
-              syncMobileView()
-              resizeFamilyChartHeight()
-              if (view === "tree") updateFamilyTree({tree_position: "main_to_middle"})
-              mobileFamily?.update()
-              timeline?.update()
+              setMainView(view)
             })
           })
           syncMobileView()
+        }
+
+        function setMainView(view) {
+          currentMainView = view
+          const locationUrl = new URL(window.location.href)
+          locationUrl.searchParams.set("view", view)
+          window.history.replaceState(null, "", locationUrl)
+          document.body.dataset.mainView = view
+          document.getElementById("GlobalTree")?.classList.toggle("is-hidden", view !== "global")
+          if (view === "global") {
+            chronologyTree.showTree()
+            globalTree.update()
+            syncMobileView()
+            return
+          }
+          if (isMobileLayout()) {
+            mobileView = view === "family" ? "family" : "tree"
+            chronologyTree.showTree()
+            mobileProfilePanel?.collapse()
+          } else if (view === "chronology") {
+            chronologyTree.showChronology()
+          } else {
+            chronologyTree.showTree()
+          }
+          syncMobileView()
+          resizeFamilyChartHeight()
+          if (view === "tree") updateFamilyTree({tree_position: "main_to_middle"})
+          mobileFamily?.update()
+          timeline?.update()
         }
 
         function setupEditPanel() {
