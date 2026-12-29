@@ -290,15 +290,17 @@
     "data": {
       "first name": "Denise Alexandrine",
       "last name": "PONT",
-      "birthday": "1925-05-14T16:47:37.000Z",
-      "lastday": "1970-01-01T00:00:00.000Z",
+      "birthday": "14/05/1925",
+      "lastday": "04/12/2020",
       "job": null,
       "avatar": "https://raw.githubusercontent.com/samueldb/samueldb.github.io/master/images/portraits/7.jpg",
       "gender": "F",
       "geom": "POINT(6.568344 45.489178)",
       "commentaire": "",
       "geometry_lng": 6.568344,
-      "geometry_lat": 45.489178
+      "geometry_lat": 45.489178,
+      "weddingday": "24/10/1953",
+      "address": "Montfort, 73600 Saint Marcel"
     },
     "study": {
       "reference": {
@@ -306,8 +308,14 @@
         "id": 7
       },
       "identity_status": "reference_db",
-      "scope": "entourage_db",
-      "evidence": [],
+      "scope": "habitant_ou_originaire",
+      "evidence": [
+        {
+          "kind": "residence",
+          "source": "DB:7",
+          "detail": "Adresse Montfort renseignée dans Arbre DB, sans période précisée"
+        }
+      ],
       "citations": [],
       "date_policy": "Valeurs Arbre DB conservées à l’identique"
     }
@@ -331,8 +339,8 @@
     "data": {
       "first name": "(Aimé) Théophile Marcellin",
       "last name": "DESCHAMPS-BERGER",
-      "birthday": "1917-08-17T16:10:26.000Z",
-      "lastday": "1982-03-23T16:09:58.000Z",
+      "birthday": "17/08/1917",
+      "lastday": "23/03/1982",
       "job": "cultivateur",
       "avatar": "assets/images/profil_base.svg",
       "gender": "M",
@@ -340,7 +348,8 @@
       "commentaire": "membre du 6e bataillon de Armée secrète (AS) de Savoie du 20 octobre 1943 au 20 septembre 1944. Démobilisé le 1er octobre 1944. Qualité de deuxième classe.Cote de l'acte : Service historique de la Défense, Vincennes GR 16 P 178421",
       "geometry_lng": "",
       "geometry_lat": "",
-      "address": "montfort, 73600 pomblère saint marcel"
+      "address": "montfort, 73600 pomblère saint marcel",
+      "weddingday": "24/10/1953"
     },
     "study": {
       "reference": {
@@ -2659,7 +2668,8 @@
       "geom": "POINT(6.074017 45.495252)",
       "commentaire": "",
       "geometry_lng": 6.074017,
-      "geometry_lat": 45.495252
+      "geometry_lat": 45.495252,
+      "weddingday": "24/10/2026"
     },
     "study": {
       "reference": {
@@ -12367,7 +12377,7 @@
       "last name": "Chauvin",
       "first name": "Flavie",
       "birthday": "",
-      "weddingday": "",
+      "weddingday": "24/10/2026",
       "lastday": "",
       "address": "toulouse",
       "commentaire": "",

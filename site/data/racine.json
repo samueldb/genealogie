@@ -523,7 +523,8 @@
       "geom": "POINT(6.074017 45.495252)",
       "commentaire": "",
       "geometry_lng": 6.074017,
-      "geometry_lat": 45.495252
+      "geometry_lat": 45.495252,
+      "weddingday": "24/10/2026"
     }
   },
   {
@@ -3055,7 +3056,7 @@
       "geometry_lng": 6.568344,
       "geometry_lat": 45.489178,
       "weddingday": "24/10/1953",
-      "address": "Montfort, 73600 Saint Marcel "
+      "address": "Montfort, 73600 Saint Marcel"
     }
   },
   {
@@ -5271,13 +5272,15 @@
     "data": {
       "gender": "F",
       "avatar": "assets/images/profil_base.svg",
-      "last name": "Flavie",
-      "first name": "?",
+      "last name": "Chauvin",
+      "first name": "Flavie",
       "birthday": "",
-      "weddingday": "",
+      "weddingday": "24/10/2026",
       "lastday": "",
       "address": "toulouse",
-      "commentaire": ""
+      "commentaire": "",
+      "geometry_lat": "43.604464",
+      "geometry_lng": "1.444243"
     },
     "rels": {
       "children": [
