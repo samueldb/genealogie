@@ -33,7 +33,7 @@ try {
   }
   if (params.has("person")) filter.value = selectedPerson
   if (activeId) {stateFilter.value = "all"; filter.value = ""}
-  const graph = setupGlobalTree({container: document.getElementById("WorkshopGraph"), getData: () => dataset, getSelectedId: () => selectedPerson, getCases: casesForSource, onSelect: id => {
+  const graph = setupGlobalTree({workshop: true, container: document.getElementById("WorkshopGraph"), getData: () => dataset, getSelectedId: () => selectedPerson, getCases: casesForSource, onSelect: id => {
     selectedPerson = String(id)
     graph.update()
     filter.value = selectedPerson

@@ -47,7 +47,140 @@ export function selectedBranch(graph, selectedId) {
   return branch
 }
 
-export function layoutPopulation(dataset) {
+// Project the desired centres onto a row without letting neighbouring families
+// overlap. Pool overlapping blocks instead of pushing the whole row to the right.
+function alignRow(row) {
+  const pools = []
+  let offset = 0
+  for (const unit of row) {
+    unit.offset = offset + unit.width / 2
+    offset += unit.width + 48
+    const pool = {sum: unit.goal - unit.offset, count: 1}
+    while (pools.length) {
+      const prev = pools.at(-1)
+      if (prev.sum / prev.count <= pool.sum / pool.count) break
+      pool.sum += prev.sum
+      pool.count += prev.count
+      pools.pop()
+    }
+    pools.push(pool)
+  }
+  let index = 0
+  for (const pool of pools) {
+    for (let i = 0; i < pool.count; i++) {
+      const unit = row[index++]
+      unit.x = unit.offset + pool.sum / pool.count
+    }
+  }
+}
+
+function placeFamilies(bands, levels, root, edges, compare) {
+  const rows = new Map(), units = new Map()
+  const spouses = new Map()
+  for (const {source, target, type} of edges) {
+    if (type !== "spouse") continue
+    for (const [a, b] of [[source, target], [target, source]]) {
+      if (!spouses.has(a)) spouses.set(a, [])
+      spouses.get(a).push(b)
+    }
+  }
+  for (const [id, members] of bands) {
+    // Start at an end of the chain so a remarried person sits between partners.
+    const remaining = new Set(members.sort(compare))
+    const ids = []
+    let current = members.findLast(key => spouses.get(key)?.length === 1)
+    while (remaining.size) {
+      current ??= remaining.values().next().value
+      ids.push(current)
+      remaining.delete(current)
+      current = spouses.get(current)?.find(key => remaining.has(key))
+    }
+    const unit = {ids, parents: [], children: [], width: 192 + 212 * (ids.length - 1), x: 0}
+    units.set(id, unit)
+    const level = levels.get(id)
+    if (!rows.has(level)) rows.set(level, [])
+    rows.get(level).push(unit)
+  }
+  for (const {source, target, type} of edges) {
+    if (type !== "parent") continue
+    const parent = units.get(root(source)), child = units.get(root(target))
+    parent.children.push({unit: child, from: source, to: target})
+    child.parents.push({unit: parent, from: target, to: source})
+  }
+  const ordered = [...rows].sort(([a], [b]) => a - b).map(([, row]) => row)
+  const offset = (unit, id) => (unit.ids.indexOf(id) - (unit.ids.length - 1) / 2) * 212
+  const mean = values => values.reduce((a, b) => a + b, 0) / values.length
+  // Alternate downward and upward sweeps. Order by the attached relatives
+  // rather than by age across the entire generation.
+  for (let pass = 0; pass < 9; pass++) {
+    const down = pass % 2 === 0
+    for (const row of down ? ordered : [...ordered].reverse()) {
+      for (const unit of row) {
+        const links = down ? unit.parents : unit.children
+        const remoteX = link => link.unit.x + offset(link.unit, link.to)
+        if (!links.length) {
+          unit.goal = unit.order = unit.x
+          continue
+        }
+        if (unit.ids.length > 1 && links.some(link => link.from !== links[0].from)) {
+          const centre = mean(links.map(remoteX))
+          const direction = links.reduce((sum, link) => sum + offset(unit, link.from) * (remoteX(link) - centre), 0)
+          if (direction < 0) unit.ids.reverse()
+        }
+        unit.order = mean(links.map(remoteX))
+        unit.goal = mean(links.map(link => remoteX(link) - offset(unit, link.from)))
+      }
+      row.sort((a, b) => a.order - b.order || compare(a.parents[0]?.from ?? a.ids[0], b.parents[0]?.from ?? b.ids[0]))
+      alignRow(row)
+    }
+  }
+  const left = Math.min(...[...units.values()].map(unit => unit.x - unit.width / 2))
+  const positions = []
+  for (const [level, row] of rows) for (const unit of row) {
+    for (const id of unit.ids) positions.push({id, x: unit.x + offset(unit, id) - left - 96, y: level * 150})
+  }
+  return positions
+}
+
+// Only use a shared junction when the two parents are explicitly partners.
+// A single parent or unrelated co-parents keep their own lines.
+export function familyConnectors(model) {
+  const byId = new Map(model.nodes.map(node => [node.id, node]))
+  const parents = new Map(), partners = new Map(), paths = []
+  for (const edge of model.edges) {
+    if (edge.type === "parent") {
+      if (!parents.has(edge.target)) parents.set(edge.target, [])
+      parents.get(edge.target).push(edge.source)
+      continue
+    }
+    const pair = [edge.source, edge.target]
+    const [a, b] = pair.map(id => byId.get(id)).sort((a, b) => a.x - b.x)
+    const y = a.y + 36
+    const adjacent = Math.abs(b.x - a.x - 212) < 0.01
+    const path = adjacent
+      ? `M${a.x + 192},${y} H${b.x}`
+      : `M${a.x + 96},${a.y} v-12 H${b.x + 96} v12`
+    paths.push({ids: pair, type: "spouse", path})
+    if (adjacent) partners.set(JSON.stringify(pair), {x: (a.x + b.x) / 2 + 96, y})
+  }
+  for (const [target, sources] of parents) {
+    const child = byId.get(target)
+    const joint = partners.get(JSON.stringify(sources.sort()))
+    const origins = joint ? [sources] : sources.map(id => [id])
+    for (const ids of origins) {
+      const parent = byId.get(ids[0])
+      const x = joint?.x ?? parent.x + 96
+      const y = joint?.y ?? parent.y + 72
+      const split = parent.y + 88, end = child.x + 96
+      const mid = (split + child.y) / 2
+      const path = `M${x},${y} V${split} C${x},${mid} ${end},${mid} ${end},${child.y}`
+      paths.push({ids: [...ids, target], type: "parent", path})
+    }
+  }
+  return paths
+}
+
+export function layoutPopulation(dataset, {includeIsolated = true, selectedId} = {}) {
   const graph = familyGraph(dataset)
   const adjacency = new Map(graph.people.map(person => [String(person.id), new Set()]))
   for (const edge of graph.edges) {
@@ -97,27 +230,30 @@ export function layoutPopulation(dataset) {
       indegree.set(child, indegree.get(child) - 1)
       if (!indegree.get(child)) queue.push(child)
     }
-    const rows = new Map()
-    for (const [id, group] of bands) rows.set(levels.get(id), [...(rows.get(levels.get(id)) || []), group.sort(compare)])
-    const groupTop = top
-    let width = 0
-    for (const [, families] of [...rows].sort((a, b) => a[0] - b[0])) {
-      families.sort((a, b) => compare(a[0], b[0]))
-      const row = families.flat()
-      row.forEach((id, index) => nodes.push({id, person: graph.byId.get(id), x: 36 + (index % 16) * 218, y: top + Math.floor(index / 16) * 100}))
-      width = Math.max(width, Math.min(16, row.length) * 218)
-      top += Math.ceil(row.length / 16) * 100 + 30
+    // Move shorter ancestral lines down to the generation above their children.
+    for (const id of queue.length === bands.size ? queue.reverse() : []) {
+      const children = [...outgoing.get(id)]
+      if (children.length) levels.set(id, Math.min(...children.map(child => levels.get(child))) - 1)
     }
+    const positions = placeFamilies(bands, levels, root, graph.edges.filter(edge => members.has(edge.source)), compare)
+    const groupTop = top
+    const width = Math.max(...positions.map(point => point.x)) + 192
+    for (const {id, x, y} of positions) nodes.push({id, person: graph.byId.get(id), x: 36 + x, y: top + y})
+    top += Math.max(...positions.map(point => point.y)) + 112
     groups.push({x: 16, y: groupTop - 34, width: width + 40, height: top - groupTop + 10, label: `Groupe familial · ${component.length} fiches`})
     maxWidth = Math.max(maxWidth, width + 60)
     top += 70
   }
-  if (isolated.length) {
+  const isolatedCount = isolated.length
+  const visibleIsolated = includeIsolated || !graph.edges.length
+    ? isolated
+    : isolated.filter(id => id === String(selectedId))
+  if (visibleIsolated.length) {
     const start = top
-    isolated.sort(compare).forEach((id, index) => nodes.push({id, person: graph.byId.get(id), x: 36 + (index % 16) * 218, y: start + Math.floor(index / 16) * 100}))
-    const width = Math.min(16, isolated.length) * 218
-    top += Math.ceil(isolated.length / 16) * 100 + 30
-    groups.push({x: 16, y: start - 34, width: width + 40, height: top - start + 10, label: `Fiches sans lien familial identifié · ${isolated.length}`})
+    visibleIsolated.sort(compare).forEach((id, index) => nodes.push({id, person: graph.byId.get(id), x: 36 + (index % 16) * 218, y: start + Math.floor(index / 16) * 100}))
+    const width = Math.min(16, visibleIsolated.length) * 218
+    top += Math.ceil(visibleIsolated.length / 16) * 100 + 30
+    groups.push({x: 16, y: start - 34, width: width + 40, height: top - start + 10, label: `Fiches sans lien familial identifié · ${visibleIsolated.length}`})
     maxWidth = Math.max(maxWidth, width + 60)
   }
   // Pack groups in two dimensions so numerous small families do not make one very tall strip.
@@ -139,5 +275,5 @@ export function layoutPopulation(dataset) {
     for (let column = best; column < best + span; column++) heights[column] = y + group.height + 40
     maxWidth = Math.max(maxWidth, x + group.width + 20); top = Math.max(top, y + group.height)
   }
-  return {...graph, nodes, groups, width: maxWidth, height: top + 40}
+  return {...graph, nodes, groups, isolatedCount, includeIsolated, isolatedSelection: includeIsolated || !graph.edges.length ? null : visibleIsolated[0], width: maxWidth, height: top + 40}
 }

@@ -3,7 +3,7 @@ import { setupChronologyTree } from "./chronology-tree.js"
 import { setupPersonSearch } from "./person-search.js"
 import { setupMobileFamily } from "./mobile-family.js"
 import { setupGlobalTree } from "./global-tree.js"
-import { loadResearchStore, OPEN_STATUSES } from "./research-state.js"
+import { loadResearchStore } from "./research-state.js"
 import { renderPersonResearch } from "./research-panel.js"
 
 const FAMILY_CHART_SELECTOR = "#FamilyChart"
@@ -279,12 +279,7 @@ function warmUpPersistenceBackend() {
           d => `${d.data["last name"]}`.trim(),
           d => d.study?.event_date ? formatDateLine("Acte", d.study.event_date.raw) : formatDateLine("Naissance", d.data["birthday"]),
           //d => formatDateLine("Mariage", d.data["weddingday"]),
-          d => d.study?.event_date ? "Fiche provisoire" : formatDateLine("Décès", d.data["lastday"]),
-          d => {
-            const key = dataSource.id === "racine" ? `racine:${d.id}` : String(d.id)
-            const count = researchStore?.cases().filter(item => item.people.includes(key) && OPEN_STATUSES.has(item.status)).length || 0
-            return count ? `? ${count} question${count > 1 ? "s" : ""} à vérifier` : ""
-          }
+          d => d.study?.event_date ? "" : formatDateLine("Décès", d.data["lastday"])
         ])
         .setOnCardClick(handleCardClick)
 
@@ -359,18 +354,12 @@ function warmUpPersistenceBackend() {
       setupTreeViewToggle()
       loadResearchStore().then(store => {
         researchStore = store
-        store.subscribe(() => {
-          updateResearchPanel()
+        const refreshMarkers = () => {
           if (currentMainView === "global") globalTree.update()
-          else if (currentMainView === "tree") updateFamilyTree({initial: false})
-        })
-        updateResearchPanel()
-        if (currentMainView === "global") globalTree.update()
-        else updateFamilyTree({initial: false})
-      }).catch(error => {
-        const container = document.getElementById("ResearchPersonNotes")
-        if (container) container.textContent = `Journal de recherche indisponible : ${error.message}`
-      })
+        }
+        store.subscribe(refreshMarkers)
+        refreshMarkers()
+      }).catch(error => console.debug("Marqueurs de recherche indisponibles", error))
 
       if (typeof f3Chart.setAfterUpdate === "function") {
         f3Chart.setAfterUpdate(() => {
@@ -392,7 +381,7 @@ function warmUpPersistenceBackend() {
 
       function updateResearchPanel() {
         const person = getCurrentDataset().find(person => String(person.id) === String(currentPanelPersonId))
-        if (person) renderPersonResearch(document.getElementById("ResearchPersonNotes"), person, researchStore, dataSource.id)
+        if (person) renderPersonResearch(document.getElementById("ResearchPersonNotes"), person, dataSource.id)
       }
 
       function handleCardClick(e, d) {
@@ -624,7 +613,7 @@ function warmUpPersistenceBackend() {
           document.getElementById("GlobalTree")?.classList.toggle("is-hidden", view !== "global")
           if (view === "global") {
             chronologyTree.showTree()
-            globalTree.update()
+            globalTree.update({center: true})
             syncMobileView()
             return
           }
