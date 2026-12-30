@@ -41,6 +41,7 @@ function checkSite(siteDir = path.resolve(__dirname, '../site')) {
   localFile('index.html');
   localFile('includes/header.html');
   localFile('data/research-cases.json');
+  localFile('data/research-excel.json');
   localFile('data/research-notes.json');
   const journal = JSON.parse(fs.readFileSync(path.join(siteDir, 'data/research-notes.json'), 'utf8'));
   assert(journal.version === 1 && Array.isArray(journal.entries), 'Invalid research journal');

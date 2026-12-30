@@ -1,0 +1,929 @@
+{
+  "title": "arbre excel - travaux Antoine et Jacky DB",
+  "cases": [
+    {
+      "id": "excel-002",
+      "title": "Jean et Jeanne → Geneta (1641), Jean-Antoine (1643), Jeanne Françoise (1652), Jean François (vers 1640)",
+      "locator": "C6:C9 → G12:J12, L12",
+      "detail": "Quatre branches sans fiche correspondante sous #207 et #208. Geneta n’est pas Gyneta Vivet #212, la conjointe de François.",
+      "people": [
+        "207",
+        "208"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-003",
+      "title": "Geneta × François-Joseph Deschamps-Plot",
+      "locator": "G12:G14 (2)",
+      "detail": "Conjoint également absent. Mariage indiqué le 15/01/1693.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-004",
+      "title": "Jean François × Claudia Charvoset → Michelle (1666) × Christophe Vivet → Martin Vivet × Pernette Dunand",
+      "locator": "L12:L16, M18",
+      "detail": "Aucune fiche correspondante. Le 2e onglet ajoute Christophe, son père Vincent et le couple Martin–Pernette. Deux traits voisins à hauteur de Martin ne désignent pas nécessairement deux enfants.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-005",
+      "title": "François × Gyneta Vivet → Andréas, Jeanne Marie, Félicia",
+      "locator": "F12:F17 (2)",
+      "detail": "#211 et #212 n’ont aucun enfant lié. Andréas et Jeanne Marie portent la même date du 28/05/1680, Félicia le 16/10/1683. Les trois flèches pointent au début du bloc.",
+      "people": [
+        "211",
+        "212"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-006",
+      "title": "Ascendants Vivet",
+      "locator": "F13, C15 (2)",
+      "detail": "Michael et Aimée Vivet sont cités dans le commentaire de #212 sans fiches parentales. Aimé Vivet-Clerc et une possible Bonna sont cités pour #206. Les identités restent à vérifier.",
+      "people": [
+        "212",
+        "206"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-007",
+      "title": "Urbain et Pétronille Mugnier → Melchior Deschamps → Michael et Joseph",
+      "locator": "H16:H17 (2)",
+      "detail": "Cette note cite cinq personnes sans rattachement certain à la branche principale. Aucune fiche équivalente repérée. Pétronille née vers 1645 serait plus jeune que Melchior né vers 1644.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-anthonia-mariage",
+      "title": "Anthonia Vivet-Clerc · Mariage avant sa naissance",
+      "locator": "C13:C16 · annotation A13",
+      "detail": "Le mariage d’Anthonia #206 est daté du 23/07/1632, huit ans avant sa naissance. La fiche d’Antoine #171, le commentaire d’Anthonia et l’annotation Excel donnent le 23/07/1662.",
+      "priority": "P0",
+      "action": "Vérifier le mariage du 23 juillet 1662 avec Antoine dans le registre. La proposition concerne uniquement la date de mariage d’Anthonia.",
+      "people": [
+        "206"
+      ],
+      "kind": "date",
+      "field": "weddingday",
+      "value": "1662-07-23"
+    },
+    {
+      "id": "excel-009",
+      "title": "Antoine et Anthonia → Jean-Aymé (1666), Martin (1664)",
+      "locator": "C13:C16 → K20, O20",
+      "detail": "Absents de la fratrie d’Étienne #167 et Benoît #172. Martin serait mort le 10/06/1664.",
+      "people": [
+        "171",
+        "206"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-010",
+      "title": "Joseph-Onésime",
+      "locator": "C13:C16 → L20",
+      "detail": "Aucune fiche sûre. La date de 1873 est incompatible avec les parents du XVIIe siècle sur les deux feuilles. Ne pas rattacher à l’Onésime de S74.",
+      "people": [
+        "171",
+        "206"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-011",
+      "title": "Barthélémy × Anne-Marie Vivet et filiation",
+      "locator": "H20:H21, F27 (1)",
+      "detail": "Une flèche descend d’Antoine et Anthonia vers H20. Le premier onglet place aussi Barthélémy né le 14/11/1701 sous Benoît en F27. Le second reprend cette date en H20, qui donnerait à Anthonia environ 61 ans à la naissance de Barthélémy. Possible confusion de générations. Aucun couple équivalent dans les arbres.",
+      "people": [
+        "172",
+        "170"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-012",
+      "title": "Anne, Jacobée, Jean-Joseph, Marcel, Marguerite, Marie, Bénédicte ou Benoîte, Laurent",
+      "locator": "H20:H21 → G24:O26",
+      "detail": "Huit mentions entre 1730 et 1743 sans équivalent direct. Le faisceau part du bloc de Barthélémy et Anne-Marie. Confirmer l’identité du père avant toute filiation.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-etienne-seconde-union",
+      "title": "Étienne et Jeanne-Françoise · Seconde union absente des liens",
+      "locator": "C22:C23, F20:F23",
+      "detail": "#167 a seulement #168 comme épouse. #170 est reliée à Benoît #172 et leur date de mariage diffère entre eux. Le 05/04/1712 de #170 correspond au second mariage d’Étienne, le 03/01/1694 est porté par Benoît. Les commentaires de #167 et #170 mentionnent les deux unions.",
+      "priority": "P0",
+      "action": "Contrôler le mariage du 5 avril 1712 et le premier mariage de Jeanne-Françoise. Documenter les deux unions séparément.",
+      "people": [
+        "167",
+        "170"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "coherence-135-parent_decede",
+      "title": "Bernard · Sa mère indiquée est décédée douze ans avant sa naissance",
+      "locator": "C22:C23 → C31:C34",
+      "detail": "#135 né le 11/07/1723 a pour mère #168 morte le 02/12/1711. Le second onglet fait partir sa flèche à hauteur de la première union. Le remariage de #167 en 1712 avec #170 fournit une hypothèse, à vérifier sur acte. Le lien avec Bartholomée n’est renseigné que sur la fiche de Bernard.",
+      "priority": "P0",
+      "action": "Rechercher le baptême de Bernard en juillet 1723 et vérifier le nom de sa mère. Le remariage de 1712 ne suffit pas à établir la filiation.",
+      "attachTo": "135"
+    },
+    {
+      "id": "local-135-M:318-epoux",
+      "title": "Bernard × Thomasine Rafford ou Thomasse",
+      "locator": "C31:C34 · annotation A31",
+      "detail": "Mariage de #135 au 20/04/1788 contre 20/04/1751 pour #136 et l’annotation Excel. Le premier onglet donne son décès en 1801, le second hésite entre 1798 et 1801 comme le commentaire de #135.",
+      "attachTo": "135"
+    },
+    {
+      "id": "excel-016",
+      "title": "Benoît et Jeanne-Françoise → Marie, Joseph, Jean, Martine et Claudia",
+      "locator": "F24:F28, E25:E28",
+      "detail": "#172 et #170 ont ces cinq enfants #179, #178, #180, #183 et #182. Marie du 11/07/1713 en F26 est rattachée dans les arbres à Étienne et Jeanne-Françoise (#174), ce qui est cohérent avec le décès de Benoît en 1708. L’ancien tracé sous Benoît est ambigu.",
+      "people": [
+        "172",
+        "170",
+        "174"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "local-173-N:1538-sujet",
+      "title": "Joseph × Marie Vivet → Jacquemine et Claude",
+      "locator": "F31 · les deux onglets",
+      "detail": "Le premier onglet donne le 14/10/1716, le second le 04/10/1716 comme #173. #192, #193 et #194 existent avec les liens attendus.",
+      "attachTo": "173"
+    },
+    {
+      "id": "excel-018",
+      "title": "Marie × Jean-Pierre Bornet → Joseph (1738), Aimé (1740), Barbe (1743), Pernetta (1744), Joseph-Marcel (1747), Jeanne-Baptiste (1752), Bernard (1753), Barbara (1756), Bernard (1758), Marie-Anne (1750)",
+      "locator": "G30:G37 (2)",
+      "detail": "Les dix mentions de quatre cellules sont absentes comme enfants du couple #174 et #175. Deux flèches relient le couple au bloc. Les deux Bernard ont des dates distinctes. L’année de mariage de la zone de texte est mal formée.",
+      "people": [
+        "174",
+        "175"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-019",
+      "title": "Claude et Nicole Charvoset → Joseph-Marcel et Joseph-Bernard",
+      "locator": "O30:O31 → K33:K34",
+      "detail": "#184 concorde. Le second onglet donne à #185 une mort le 03/07/1746 avant sa naissance le 31/08/1756. Les arbres donnent le 08/03/1765.",
+      "people": [
+        "185"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-020",
+      "title": "Marie, Marie et Pernette Monique",
+      "locator": "O30:O31 → K35:K36, N35",
+      "detail": "K35 et K36 donnent aux deux Marie le même décès le 16/01/1776 dans le second onglet. #186 née le 06/05/1759 contre le 01/05 dans Excel. François Blanc, conjoint cité en K35, est absent. #195 née en 1773 et morte le 19/08/1773 contre 1772 et 19/10/1773 dans le second onglet.",
+      "people": [
+        "186",
+        "195"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-021",
+      "title": "Claude et Nicole → Jean Marie (1752), Barbe (1766), Marie Anne (1768), Marie Marguerite (1775)",
+      "locator": "O30:O31 → M36, O34, T34, X34",
+      "detail": "Ces quatre enfants manquent à #176 et #177. Les arbres comportent aussi une Marie-Joseph #187 née en 1761, sans équivalent direct dans le bloc.",
+      "people": [
+        "176",
+        "177"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-022",
+      "title": "Familles Guigonnet",
+      "locator": "O34:P38, T34:T36, X34:X36",
+      "detail": "Jean Jacques, Christophe et Maurice Guigonnet sont cités comme conjoints. Laurent (1795) et Marie-Joseph (1805) apparaissent sous Barbe et Jean Jacques. Vérifier si Christophe cité deux fois est le même homme.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-023",
+      "title": "Enfants de Bernard et Thomasse",
+      "locator": "E40, C42, G40:G42",
+      "detail": "Marie #141 est née en 1753 dans les arbres contre 1757 dans Excel, avec même jour et même décès. Gaspard #117 porte le 01/01/1827 contre le 18/12/1827 dans le second onglet, possible année seule. Le mariage de Claude #137 et Agnès #138 est indiqué le 16/05/1777 pour lui et Excel, le 08/05 pour elle.",
+      "people": [
+        "141",
+        "117",
+        "137",
+        "138"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-024",
+      "title": "Claude et Agnès → Gaspard (26/06/1783 – 30/01/1836)",
+      "locator": "G40:G43 → F44:F47",
+      "detail": "Absent du couple #137 et #138. Le premier onglet le place en F45, le second en F44 avec Joseph. Ne pas confondre avec son oncle #117.",
+      "people": [
+        "137",
+        "138"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-025",
+      "title": "Catherine",
+      "locator": "F45 (2)",
+      "detail": "Naissance incertaine en 1793 dans le second onglet contre 23/08/1787 pour #150. Le décès du 23/03/1853 concorde.",
+      "people": [
+        "150"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-026",
+      "title": "Jean Claude et Marie-Marguerite Jarre → Joseph-Bernard, Gaspard, Jean-Pierre, Jean-Marie, Marie-Antoinette, Marie Joseph",
+      "locator": "J41:J42 → J50:S50",
+      "detail": "Seul Étienne #190 est lié à #188 et #191. Six noms supplémentaires figurent dans ce bloc, dont plusieurs sans date et avec des pointes décalées. S49 donne le 05/12/1785 puis le 05/10/1785. Jeanne Maurisar Coste en S50 est à vérifier.",
+      "people": [
+        "188",
+        "191"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-027",
+      "title": "Étienne × Gasparde Vivet",
+      "locator": "K50:K51",
+      "detail": "#190 a une date de mariage le 30/06/1802 mais aucune épouse liée. Gasparde (15/03/1784 – 21/10/1853) est absente.",
+      "people": [
+        "190"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-028",
+      "title": "Jean-Pierre Deschamps × Marie Catherine Dunan Gautier → François Deschamps",
+      "locator": "M50:M51 → L53",
+      "detail": "Branche non retrouvée. Confirmer le rattachement au foyer #188 et #191.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-029",
+      "title": "Gasparde, 25/11/1797",
+      "locator": "C41:C44 → D48:D49",
+      "detail": "Les deux onglets envisagent eux-mêmes une confusion avec Gaspard. Aucun enfant correspondant sous #117 et #118.",
+      "people": [
+        "117",
+        "118"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-030",
+      "title": "Jean Marie et Charles, jumeaux",
+      "locator": "C41:C44 → F50:G51",
+      "detail": "#126 né le 25/10/1798, #127 le 26/10/1798. Les deux feuilles indiquent le même jour aux deux enfants, mais la conversion de la date révolutionnaire et l’année grégorienne indiquée ne concordent pas.",
+      "people": [
+        "126",
+        "127"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-031",
+      "title": "Étienne, né le 08/08/1836, mort le 19/08/1836",
+      "locator": "F53",
+      "detail": "Pas de fiche équivalente. La mention ne permet pas de trancher la filiation.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-marie-charvaz-mariage",
+      "title": "Marie Charvaz · Mariage après son décès",
+      "locator": "C50:C53 · annotation B54 (1), C51 (2)",
+      "detail": "Marie #42 est décédée en 1855. Sa fiche indique un mariage le 05/08/1923. Les deux onglets indiquent le 05/08/1823.",
+      "priority": "P0",
+      "action": "Vérifier le mariage du 5 août 1823 avec Jean et la variante Charvey / Charvaz. La proposition concerne uniquement le mariage de Marie.",
+      "people": [
+        "42"
+      ],
+      "kind": "date",
+      "field": "weddingday",
+      "value": "1823-08-05"
+    },
+    {
+      "id": "excel-034",
+      "title": "Marie-Josephte × Philibert Million → Joseph et Françoise",
+      "locator": "H57:H60, I60",
+      "detail": "Les deux flèches vers Joseph et Françoise n’ont pas d’équivalent sous #115 et #116. Les enfants n’ont pas de date dans le bloc.",
+      "people": [
+        "115",
+        "116"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-035",
+      "title": "Marie Péronne × Jean Pierre Tardivet → Christine (1818), Jean-Gaspard (1821), Marie Magdeleine (1823), Jean-Marie (1826), Euphrosine (1832), Marie Alexandre (1834), Isidore (1835)",
+      "locator": "F61:G68 (2)",
+      "detail": "Sept enfants nommés autour des six flèches du bloc, aucun enfant rattaché à #133 et #134. Ne pas les confondre avec les homonymes Deschamps-Berger.",
+      "people": [
+        "133",
+        "134"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-036",
+      "title": "Antoine × Laurence Vionnet",
+      "locator": "C63:C67",
+      "detail": "#39 concorde. #40 née le 01/01/1818 dans les arbres, le 23/10/1826 dans le second onglet, date absente du premier. Celui-ci indique déjà le décès le 16/10/1909.",
+      "people": [
+        "40"
+      ],
+      "kind": "date",
+      "field": "birthday",
+      "value": "1826-10-23"
+    },
+    {
+      "id": "excel-037",
+      "title": "Vionnet → Laurence, Généreuse, Marie-Julienne, Marie-Suzanne, Marie-Mélanie",
+      "locator": "O54 → N62:T62, C66",
+      "detail": "Le groupe suggère quatre sœurs de #40 sans fiches correspondantes. Les flèches s’arrêtent plusieurs lignes avant les prénoms. Le nom Vionnet seul ne permet pas d’identifier leurs parents.",
+      "people": [
+        "40"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-039",
+      "title": "Josephte / Marie-Josephte et Élie-Constantin",
+      "locator": "I74:L76, K74, V74",
+      "detail": "I74 et L74 partagent le 09/09/1855 (#46). K74 et V74 partagent le 30/08/1862 (#47, Helie). Deux doubles inscriptions probables, dont deux flèches distinctes pour Élie.",
+      "people": [
+        "46",
+        "47"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-041",
+      "title": "Christophe et Marie Josephte Vivet → Vitaline",
+      "locator": "G77 (2)",
+      "detail": "Les deux parents sont nommés dans le texte de l’onglet 2. Aucune filiation sur #45, aucune fiche correspondante identifiée. Vérifier l’état civil avant de trancher le nom de naissance de la mère.",
+      "people": [
+        "45"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-045",
+      "title": "François-César et Marie Louise Tardivet",
+      "locator": "AD74:AD77",
+      "detail": "Mariage le 02/02/1882 dans l’onglet 1, le 01/02/1882 dans l’onglet 2. #53 indique le 01/01/1882 et #54 le 01/02/1882. Le jour exact de décès de César en février 1934 manque dans Excel. Vérifier le registre 3E 2809.",
+      "people": [
+        "53",
+        "54"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "web-regis",
+      "title": "François Régis · Distinguer les deux demi-frères de 1886 et 1910",
+      "locator": "AC81, AD82:AD84, AC91, AE91",
+      "detail": "Les deux onglets donnent le 20/05/1910 pour AC81 et le 12/05/1886 pour AD82. L’onglet 2 ajoute le décès du 23/12/1907 sur AD82. Régis #81379… (1886–1907) est déjà fils de #53 et #54. #77 reprend le 12/05/1886 avec une mère née en 1871, le mariage de 1932, Élise Gombert #84 et les fils Roger #86 et Yvon #85. La naissance de 1910 semble correspondre à ce second foyer.",
+      "priority": "P0",
+      "action": "Vérifier les deux actes de naissance, le décès de 1907 puis le mariage de 1932. Ne pas fusionner les fiches.",
+      "attachTo": "77"
+    },
+    {
+      "id": "excel-048",
+      "title": "Élise Gombert ou François Régis, décès du 17/04/93",
+      "locator": "AD83:AD84",
+      "detail": "Date sans nom sous Élise. #84 est donnée décédée en 1984 et #77 en 1993. La disposition dans Excel ne permet pas de décider à qui affecter le décès.",
+      "people": [
+        "77",
+        "84"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "local-108-N:3171-sujet",
+      "title": "Antoine César et Céline Ferront",
+      "locator": "AJ83 · les deux onglets",
+      "detail": "Naissance d’Antoine César au 09/11/1882 sur les deux onglets contre le 01/11/1882 sur #108. Mariage du 29/07/1906 et dates de Céline #109 concordants.",
+      "attachTo": "108"
+    },
+    {
+      "id": "excel-050",
+      "title": "Éléonore Théophiste / Théophile",
+      "locator": "AL77, AH81 (2)",
+      "detail": "AL77 donne le 04/12/1888. AH81, ajout du second onglet, donne le 04/11/1888 et une flèche depuis la zone de la seconde union, antérieurement au mariage de 1909. Les deux mentions donnent le même décès au 04/12/1902 dans l’onglet 2. #197 reprend le 04/12/1888 et les parents #53 et #54. Doublon probable.",
+      "people": [
+        "197"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-051",
+      "title": "Quatre enfants de César et Marie Louise Tardivet",
+      "locator": "AL76, AL78, AL79, AL83",
+      "detail": "Les années concordent mais les arbres n’affichent que des 1ᵉʳ janvier. L’onglet 2 précise Laurence-Élise #f0750… (10/05/1896–15/10/1899), Françoise Célestine #7359c… (15/12/1892–20/03/1900), Marie Louise #9bcbe… (04/01/1891–25/07/1892), Césarine Élise #cb513… (05/09/1884–12/04/1894). Contrôler avant de remplacer les dates.",
+      "people": [
+        "f0750286-944e-456e-9505-f74865c1572e",
+        "7359cef9-ec37-43ba-a03d-c60f059da512",
+        "9bcbed40-d62f-4ad8-9276-84ccaee85880",
+        "cb513885-79ba-4a40-9025-d2134eda45d2"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-052",
+      "title": "Laurent, fils de César et Marie Louise Tardivet",
+      "locator": "AD74:AL83",
+      "detail": "#32267… (1899–1904) figure dans les deux arbres sans équivalent repéré dans le bloc Excel des enfants du couple.",
+      "people": [
+        "32267779-db55-42fa-8c92-95f5b8e4222b"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-053",
+      "title": "Marceline, épouse Mugnier",
+      "locator": "Y79:Z85",
+      "detail": "Aucune fiche correspondante repérée pour le couple. Départ des deux flèches au-dessus de Marceline sans parent nommé clairement. Ne pas déduire une parenté avec une autre branche.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-054",
+      "title": "Emmanuel, Victoire, Léon et Ernest Vivet",
+      "locator": "BB74:BS74",
+      "detail": "Quatre flèches vertes partent de BI65, cellule vide. Emmanuel, Léon et Ernest absents comme fiches Vivet. Victoire pourrait correspondre à #36, fille de Célestin #215. Le dessin ne nomme pas le père.",
+      "people": [
+        "36"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-055",
+      "title": "Emmanuel Vivet → Ernest, Élie Vivet et une cible voisine de Marguerite",
+      "locator": "BB74, AO82:BG84",
+      "detail": "Aucune fiche correspondante pour Emmanuel, Ernest, Élie et Paulette Larochaix. Une troisième flèche finit près de la mention Marguerite Vivet (#58), sans certitude suffisante pour lui attribuer un père. Distinguer les deux Ernest des lignes 74 et 83.",
+      "people": [
+        "58"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-056",
+      "title": "Léon Vivet → Armand, Christian, Irène, Thérèse et Gérard",
+      "locator": "BL74, BJ85:BN85",
+      "detail": "Cinq flèches distinctes. Aucun de ces enfants n’est relié à un Léon Vivet dans les arbres et aucune fiche de cette fratrie n’a été identifiée.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-057",
+      "title": "Ernest Vivet → Titine, Clotilde, Georgette, Alphonsine, Victoire, Fabien, Gaby, Alphonse et Joseph",
+      "locator": "BS74, BO81:BZ83",
+      "detail": "Neuf flèches. Pas de famille équivalente identifiée. Conjoints cités dans les blocs de Clotilde, Georgette et Joseph respectivement Denis Gombert, Montmailleur et Rose Larochaix. La seule Victoire Vivet #36 est rattachée à Célestin, pas à Ernest.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-058",
+      "title": "Félix Larochaix → Aline, Rolande, Louis et Marcelle",
+      "locator": "CE68:CT84, BG84",
+      "detail": "Quatre enfants reliés et non retrouvés. Aline épouse Roffino, Rolande épouse Camérini. Un trait supplémentaire vers Paulette Larochaix ne porte pas de pointe. L’épouse de Félix n’est pas nommée dans CE69.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-059",
+      "title": "Aline → René. Marcelle → Paulette, Georges, Marcelle et Éliane",
+      "locator": "CE82:CE88, CT82, CQ88:CW90",
+      "detail": "Branches absentes. Le classeur mentionne aussi Charmeil, Yvette, Repiton et Morisot auprès des enfants de Marcelle.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-060",
+      "title": "Marie Guillot → Louise et Louis Vivet. Louis Vivet et Marie Victoire Larochaix → Louise, Fabien, Auguste et zone Thérèse Hudry",
+      "locator": "CZ75, CY79:DG80, DJ73:DJ74",
+      "detail": "Ces foyers sont absents. Deux flèches convergent vers DG79–80, probablement le couple Louis Vivet et Louise. Louise en CY79 accompagne Guy Revil. La cible DR79 près de Thérèse Hudry est ambiguë.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-061",
+      "title": "Louis Vivet et Louise → Maurice, Odette, Christianne",
+      "locator": "DG79:DG80, DD87:DJ88",
+      "detail": "Aucun foyer correspondant. Conjoints mentionnés respectivement Simone, Georges Inutine et Puig.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-062",
+      "title": "Auguste et Emma → Sonia et Max. Bloc Thérèse Hudry → Suzette, Blanche, Yvonne",
+      "locator": "DP80:DT86",
+      "detail": "Branches absentes. Autres prénoms ou conjoints mentionnés auprès des enfants, Pierre, Josiane et Gaby Biguet. Vérifier l’identité du parent du second bloc.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-063",
+      "title": "Célestin → François, Benadette et Marthe",
+      "locator": "DX75, DV82:EF84",
+      "detail": "La proximité des liaisons Larochaix et l’absence de patronyme empêchent l’identification à Célestin Vivet #215. Foyer absent des arbres. Benadette est dite épouse Bouvier et Marthe est associée à Joseph Ferront.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-064",
+      "title": "Gustave Larochaix → Rose et Marie",
+      "locator": "EP75:ET81, BZ82",
+      "detail": "Deux flèches aboutissent près de Rose Larochaix et Marie, associée à Robert Guillot. Pas de foyer équivalent. Étienne et Julien sont également cités à proximité, sans filiation certaine.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-065",
+      "title": "Céline Guillot, épouse Sylvestro, et Elisabette",
+      "locator": "FB74:FB75, FK75, ET80:FL81",
+      "detail": "Branches absentes. Deux flèches issues de FB76 aboutissent près du couple Marie et Robert Guillot et de Jeannine Sylvestre. Trois autres depuis FK76 visent Ferdinand Vivet, Alfred et Jean. Rôles exacts et variantes Sylvestro / Sylvestre à confirmer.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-067",
+      "title": "Marc et Geneviève Bie → Laurent, Benoit",
+      "locator": "A91:B99",
+      "detail": "#9 est bien le père de #11 et #10. Geneviève n’a pas de fiche identifiable. Le mariage du 15/07/1978 et la mention de divorce figurent sur les deux feuilles. Maternité suggérée par la disposition, à confirmer.",
+      "people": [
+        "9",
+        "10",
+        "11"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-068",
+      "title": "Benoit → Arthur",
+      "locator": "B99:B105",
+      "detail": "#10 et #24 liés. La mention « .1.3.84 » est incomplète et suggère 1984, contre le 16/03/1985. Le trait vers Arthur ne permet pas de déduire le nom de sa mère.",
+      "people": [
+        "10"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-069",
+      "title": "Marie-Laurence et Gérard Nantet → Philippe, Nelly, Emilia",
+      "locator": "C91:E99",
+      "detail": "#14 et #17 → #16, #18, #15. Le mariage du 10/06/1978 manque aux deux conjoints. La naissance de Gérard est conforme.",
+      "people": [
+        "14",
+        "17"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-070",
+      "title": "Philippe et Cécilia",
+      "locator": "C99:C103",
+      "detail": "Excel indique le 15/03/1980 et #16 le 13/03/1980. L’union avec #27 le 06/10/2007 concorde.",
+      "people": [
+        "16"
+      ],
+      "kind": "date",
+      "field": "birthday",
+      "value": "1980-03-15"
+    },
+    {
+      "id": "excel-071",
+      "title": "Nelly et Benjamin Roumier, Emilia",
+      "locator": "D99:E100",
+      "detail": "Nelly #18 est née le 03/01/1983 dans les arbres et le 03/01/1984 sur les feuilles. Benjamin #216 a une année proposée, 1983. Emilia #15 concorde.",
+      "people": [
+        "18"
+      ],
+      "kind": "date",
+      "field": "birthday",
+      "value": "1984-01-03"
+    },
+    {
+      "id": "excel-072",
+      "title": "Jacky et Françoise Tripard → Samuel et Sylvain",
+      "locator": "F91:G100",
+      "detail": "Jacky #1 est né le 12/07/1961 dans les arbres, le 05/07/1961 selon Excel. Concordance pour #2, le mariage du 29/10/1988 et les enfants #3 et #4.",
+      "people": [
+        "1"
+      ],
+      "kind": "date",
+      "field": "birthday",
+      "value": "1961-07-05"
+    },
+    {
+      "id": "excel-074",
+      "title": "Pascal et Laurette Roffino → Lucas",
+      "locator": "K91:K99",
+      "detail": "#12 et #23 → #13. Lucas est né le 13/12/1989 dans Excel et le 15/12/1989 dans les arbres. Excel ne précise pas le jour du mariage de décembre 1988.",
+      "people": [
+        "13"
+      ],
+      "kind": "date",
+      "field": "birthday",
+      "value": "1989-12-13"
+    },
+    {
+      "id": "excel-078",
+      "title": "Claude et Catherine → Anaïs, Clément, Maxime",
+      "locator": "AB97:AB104, AA102:AA103",
+      "detail": "#87 et #93 → #94, #95, #119. Maxime remplace « ? (?) » dans la seconde feuille, 24/04/1998 conforme. Clément est indiqué au 27/06/1995 contre le 01/01/1995, possiblement une année seule.",
+      "people": [
+        "95"
+      ],
+      "kind": "date",
+      "field": "birthday",
+      "value": "1995-06-27"
+    },
+    {
+      "id": "excel-080",
+      "title": "Marie et Durandard → Michel, Nicole, Monique",
+      "locator": "AG82:AG83 → AF91:AH91",
+      "detail": "Trois flèches. Aucune descendance renseignée pour Marie #78 et Pierre Durandard #79. Le patronyme des trois enfants reste à confirmer.",
+      "people": [
+        "78",
+        "79"
+      ],
+      "kind": "parentage"
+    },
+    {
+      "id": "excel-086",
+      "title": "Élie Vivet et Paulette Larochaix → Jacqueline, Marie Annick, Joëlle, Jeanne Françoise, Pierre et Paul",
+      "locator": "BG83:BG84 → AY91:BH93",
+      "detail": "Six flèches. Aucun foyer équivalent. Paul est signalé décédé en montagne.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-087",
+      "title": "Jacqueline et François Cantamessa → Pascale, Géraldine et Samuel. Pascale et Thierry → Benjamin et Lucile",
+      "locator": "AY91:AZ97, AX94:AX98, AW98",
+      "detail": "Branche non retrouvée. Ne pas rapprocher Samuel de #3 sur le seul prénom.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-088",
+      "title": "Marie Annick et René Villermet → Sarah et Fabienne. Joëlle et Jean Paul Guillot → Nathalie et Frédérique",
+      "locator": "BA91:BB97, BC91:BD97",
+      "detail": "Foyers non retrouvés. Deux pointes sur BC pour le second groupe. La dernière attribution est moins sûre.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-089",
+      "title": "Jeanne Françoise et Samir Yayaoui. Pierre et Maryse → Killian",
+      "locator": "BE91:BH96",
+      "detail": "Noms non rapprochés. Une flèche vise Killian sous Pierre. Une très longue flèche aboutit près de BD92, sans cible sûre.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-090",
+      "title": "Jean Joel. Georgette et Montmailleur → Marie France et Diègo Midali → Amandine",
+      "locator": "BP91:BT95",
+      "detail": "Foyer non retrouvé. Deux pointes sous Marie France pour un seul prénom lisible. Jean Joel n’a pas de rattachement sûr.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-091",
+      "title": "Joseph et Rose Larochaix → Gilles, Liliane, Hélène. Gilles et Catherine → Mylène et Justine",
+      "locator": "BY87:CA90, BX95:BY95",
+      "detail": "Pas de branche correspondante. Marc figure sous Hélène, sans identité complète.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-092",
+      "title": "René → Laurette, Gilles, Loïc, Éric",
+      "locator": "CE88 → CC93:CF94",
+      "detail": "Aucun foyer équivalent. Laurette et « Pascal DB » pourraient renvoyer au couple #23 et #12. Ne pas créer de doublon.",
+      "people": [
+        "23",
+        "12"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-093",
+      "title": "Rolande et Camérini → Jean-Louis, Michelle, Alain, Marie Agnès et Marie Paule",
+      "locator": "CG82:CG83 → CG93:CK94",
+      "detail": "Aucun foyer équivalent. Fouzil et Tito Modesto figurent sous les deux dernières.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-094",
+      "title": "Yassine, Leïla et Sofia",
+      "locator": "CH94 → CG97:CI97",
+      "detail": "Trois flèches partent sous Michelle. Fouzil est décalé vers CJ. Aucun parent supplémentaire déduit.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-095",
+      "title": "Paulette et Charmeil → Carole, Stéphanie et Cyril",
+      "locator": "CQ88:CQ89 → CP93:CR94",
+      "detail": "Foyer absent. Carole et Pascal Blanc sont associés à Clara par une flèche. Léo est adjacent, sans seconde flèche sûre.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-096",
+      "title": "Marcelle et Repiton → Audrey et Clémence",
+      "locator": "CU88:CU89 → CU93:CV93",
+      "detail": "Aucun foyer équivalent.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-097",
+      "title": "Marie-Christine → Sophie. Maurice et Simone → Joëlle, Jean-Louis. Rémi, Simon, Camille, Julien",
+      "locator": "DA93:DF97",
+      "detail": "Plusieurs extrémités en cellules vides ou regroupées. Aucun de ces foyers n’est identifié. Ne pas attribuer automatiquement les quatre enfants.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-098",
+      "title": "Odette et Georges Inutine → Lara, Johane. Christianne et Puig → Catherine, Pascale, Marianne",
+      "locator": "DG87:DH93, DI87:DK93",
+      "detail": "Deux fratries absentes. Raphaël, Zoccharie, Hugo et Margot figurent en DI97:DJ98 sans flèches permettant de trancher.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-099",
+      "title": "Sonia et Pierre → M. Pierre, Caroline et Nathalie. Max et Josiane → Benois. Suzette et Gaby Biguet → Paule. Blanche → Yolande",
+      "locator": "DN85:DS93, DO97:DR97",
+      "detail": "Pas de branche identifiée. M. Laure et David → Julie et Guillaume. Paule → Alexandre. L’origine du trait vers M. Laure est incertaine.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-100",
+      "title": "Benadette et Bouvier → Gabriel, Fernand, Roger, Raymond et Jean-Claude",
+      "locator": "DX82:DX83 → DV94:DZ94",
+      "detail": "Cinq flèches sans fratrie correspondante. Orthographe « Benadette » conservée.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-101",
+      "title": "Marthe et Joseph Ferront → Gustave, Guy, Huguette et Marcelle",
+      "locator": "EF83:EF84 → EE89:EO90",
+      "detail": "Quatre enfants absents de cette branche. Le patronyme Ferront existe ailleurs.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-102",
+      "title": "Gustave → Aline, Yves, Pascale, Véronique et Hervé. Aline et Robert Burlet → Eve-Lyne et Simon",
+      "locator": "EE89 → EC93:EG94, EC98:ED98",
+      "detail": "Pas de foyer correspondant.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-103",
+      "title": "Guy → Brigitte (1967) et Patrice. Brigitte et Gérard Gombert (1964) → Coralie et Alexia",
+      "locator": "EH89 → EH93:EI94, EH98:EI98",
+      "detail": "Foyer non rapproché. Gérard ne doit pas être confondu avec Élise Gombert.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-104",
+      "title": "Huguette et Marcel Peloux → Christelle et Sébastien. Christelle et Vincent Lega → Louna et Titouan",
+      "locator": "EJ89:EK99",
+      "detail": "Foyer manquant. « Sébastien » et « Nadia DB » avec la mention « voir par ailleurs » renvoient probablement à #220 et #62. Vérifier Peloux / Pelloux et les parents de Sébastien.",
+      "people": [
+        "62",
+        "220"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-105",
+      "title": "Marcelle et Marcel Gombert → Serge, Jean-François, Noël, Nicole, Annie",
+      "locator": "EO89:EO90 → EM93:ER94",
+      "detail": "Aucune branche équivalente. Jacky est noté sous Nicole et Robert Fillon sous Annie.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-106",
+      "title": "Jean-François → Floriane et Anthonin. Noël → Florence. Annie et Robert Fillon → Laurent, Damien et Anne-Cécile",
+      "locator": "EM98:ES98",
+      "detail": "Absence de ces groupes. Un prénom commun ne permet pas de réutiliser une fiche existante.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-107",
+      "title": "Marie et Robert Guillot → Marie Hélène, Rémi, Monique et Gilbert",
+      "locator": "ET80:ET81 → ET93:EX99",
+      "detail": "Foyer absent. Marie Hélène et Alain Car → Jénifert. Deux flèches supplémentaires aboutissent loin des libellés. Volfwang reste isolé.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-108",
+      "title": "Ferdinand Vivet et Jeannine Sylvestre → Michelle, Arlette, Mirielle, Claude, Anne Marie",
+      "locator": "FF80:FF81 → FB91:FH92",
+      "detail": "Aucun foyer correspondant. Les quatre conjoints indiqués sont Nacer Boulmédaïs, Jean-Luc Jay, Sabine Thurel et Jean Luc Berard Bergery.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-109",
+      "title": "Michelle → Drice, Sandra, Akim, Océanne. Mirielle → David. Claude → Wesley, Jordan. Anne Marie → Céline, Cédric",
+      "locator": "FA98:FK102",
+      "detail": "Pas de branches correspondantes. Trois noms dans FB98 et pointes décalées. Mickael Masolini et Gennifer sont à vérifier.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-110",
+      "title": "Jean → Armand, Marie France et Jean Pierre",
+      "locator": "FL80 → FL91:FN91",
+      "detail": "Trois flèches sans branche correspondante. Patronyme non explicité sur ce bloc.",
+      "people": [],
+      "kind": "annotation"
+    },
+    {
+      "id": "coherence-151-parent_decede",
+      "title": "Jean Marie · Son père indiqué est décédé en 1798 avant sa naissance en 1801",
+      "locator": "G40:G46",
+      "detail": "Le trait G43 → G46 pointe vers Jean Marie #151, né le 13/09/1801. Son père #137 est donné mort en 1798 dans les arbres et dans le second onglet. Contrôler le décès du père et la filiation. Le tracé part du couple. Il ne prouve pas la paternité.",
+      "priority": "P0",
+      "action": "Retrouver les actes de décès de Claude et de naissance de Jean Marie. Vérifier les dates et les parents avant toute décision.",
+      "attachTo": "151"
+    },
+    {
+      "id": "excel-113",
+      "title": "Jean Baptiste et Jeanne Louise Vivet → Marie Catherine, Marie Péronne, Jeanne Marie, Marie Marguerite, Barbe et Laurence",
+      "locator": "H41:I48",
+      "detail": "Six enfants repérés de #143 et #145. Le couple a aussi Marie Josephte #198 dans les arbres. Excel donne le 22/01/1887 à Marie Marguerite #161, date qui figure aussi sur #198. Vérifier les actes.",
+      "people": [
+        "143",
+        "145",
+        "198"
+      ],
+      "kind": "annotation"
+    },
+    {
+      "id": "excel-115",
+      "title": "Marie Charvaz · Date du décès",
+      "locator": "C52:C53",
+      "detail": "Le décès est le 06/06/1855 dans Excel contre le 24/05/1855 sur #42. La naissance concorde.",
+      "people": [
+        "42"
+      ],
+      "kind": "date",
+      "field": "lastday",
+      "value": "1855-06-06"
+    },
+    {
+      "id": "excel-antoine-naissance",
+      "title": "Antoine · Jour et mois de naissance inversés",
+      "locator": "C13:C14",
+      "detail": "Les deux onglets indiquent le 11/04/1639 contre le 04/11/1639 sur #171.",
+      "people": [
+        "171"
+      ],
+      "kind": "date",
+      "field": "birthday",
+      "value": "1639-04-11"
+    },
+    {
+      "id": "local-41-N:2274-sujet",
+      "title": "Jean · Naissance en octobre ou décembre 1795",
+      "locator": "C50",
+      "detail": "Les deux onglets donnent le 27/12/1795 contre le 27/10/1795. Le second évoque deux dates de décès possibles, le 30/04/1869 et le 15/04/1860.",
+      "attachTo": "41"
+    }
+  ]
+}

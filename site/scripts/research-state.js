@@ -180,6 +180,32 @@ export function createResearchStore({seed = [], journal = emptyJournal(), storag
   }
 }
 
+// Keep the hand-reviewed workbook evidence independent of the Montfort rebuild.
+export function withExcelEvidence(seed, excel) {
+  const cases = new Map(seed.map(item => [item.id, item]))
+  for (const row of excel.cases) {
+    const original = cases.get(row.id)
+    if (row.attachTo && !original) continue
+    if (original && (!row.attachTo || !original.people.includes(row.attachTo))) {
+      throw new Error("La référence Excel ne correspond pas au dossier " + row.id)
+    }
+    const source = {id: "excel-db", title: excel.title, locator: "Onglet 2 sauf mention contraire · " + row.locator}
+    if (original) source.excerpt = row.detail
+    const item = original || {
+      id: row.id, kind: row.kind, people: row.people, detail: row.detail,
+      severity: "controle", action: row.field
+        ? "Comparer la date du classeur avec l’acte avant de retenir une correction."
+        : "Vérifier les personnes et le tracé dans le classeur, puis consigner la conclusion et les pièces consultées."
+    }
+    const updated = {...item, title: original?.kind === "identity" ? original.title : row.title, sources: [...(item.sources || []), source], excel: true}
+    if (row.action) updated.action = row.action
+    if (row.priority === "P0") {updated.priority = "P0"; updated.severity = "prioritaire"}
+    if (row.field) updated.suggestions = [{field: row.field, value: row.value, sourceIndex: updated.sources.length - 1}]
+    cases.set(row.id, updated)
+  }
+  return [...cases.values()]
+}
+
 export async function loadResearchStore() {
   const config = window.GENEA_API_CONFIG
   const endpoint = config ? `${String(config.baseUrl || "").replace(/\/$/, "")}/api/research-notes` : ""
@@ -189,7 +215,11 @@ export async function loadResearchStore() {
     }
     return fetch("data/research-notes.json", {cache: "no-store"})
   }
-  const [casesResponse, notesResponse] = await Promise.all([fetch("data/research-cases.json", {cache: "no-store"}), readJournal()])
+  const [casesResponse, notesResponse, excelResponse] = await Promise.all([
+    fetch("data/research-cases.json", {cache: "no-store"}), readJournal(),
+    fetch("data/research-excel.json", {cache: "no-store"})
+  ])
+  if (!excelResponse.ok) throw new Error("La source Excel de l’atelier n’a pas pu être chargée.")
   if (!casesResponse.ok || !notesResponse.ok) throw new Error("Les dossiers ou le journal de recherche n’ont pas pu être chargés")
   const seed = await casesResponse.json(), journal = await notesResponse.json()
   if (journal.version !== 1 || !Array.isArray(journal.entries)) throw new Error("Journal de recherche invalide")
@@ -204,5 +234,5 @@ export async function loadResearchStore() {
       trees[tree] = new Map((await response.json()).map(p => [String(p.id), p.data]))
     }))
   }
-  return createResearchStore({seed: seed.cases, journal, storage, endpoint, trees})
+  return createResearchStore({seed: withExcelEvidence(seed.cases, await excelResponse.json()), journal, storage, endpoint, trees})
 }

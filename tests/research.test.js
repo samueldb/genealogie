@@ -241,3 +241,33 @@ test('automatic resolution requires the right case, person, field and proposal a
   }
   assert.equal(status(seed, change, [{...entry('date'), status: 'ecarte'}]), 'ecarte');
 });
+
+test('Excel evidence preserves existing cases, decisions and family links', async () => {
+  const { withExcelEvidence, effectiveCases, hypotheses } = await modules;
+  const read = async file => JSON.parse(await fs.readFile(path.join(ROOT, 'site/data', file + '.json')));
+  const seed = (await read('research-cases')).cases;
+  const excel = await read('research-excel');
+  const ids = new Set((await read('montfort')).map(p => String(p.id)));
+  const combined = withExcelEvidence(seed, excel);
+  const items = effectiveCases(combined, blank());
+  const sourced = items.filter(c => c.excel);
+  assert.equal(sourced.length, excel.cases.length);
+  assert.equal(new Set(combined.map(c => c.id)).size, combined.length);
+  assert.equal(items.filter(c => c.priority === 'P0').length, 6);
+  assert.equal(items.filter(c => c.id === 'web-regis').length, 1);
+  assert.deepEqual(hypotheses(items, ids), hypotheses(effectiveCases(seed, blank()), ids));
+  for (const c of sourced) {
+    assert(c.people.every(id => ids.has(id)));
+    assert(c.sources.some(s => s.title === 'arbre excel - travaux Antoine et Jacky DB' && s.locator));
+    for (const suggestion of c.suggestions || []) {
+      assert(c.sources[suggestion.sourceIndex]);
+      assert.equal(c.people.length, 1);
+    }
+    if (c.priority === 'P0' && c.kind !== 'date') assert(!c.suggestions);
+  }
+  const old = seed.find(c => c.id === 'coherence-135-parent_decede');
+  const saved = {...old, status: 'en_cours', note: 'Acte à retrouver', revision: 1};
+  const item = effectiveCases(combined, {...blank(), entries: [saved]}).find(c => c.id === old.id);
+  assert.equal(item.note, saved.note);
+  assert.equal(item.status, 'en_cours');
+});
