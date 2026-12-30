@@ -86,3 +86,8 @@
 .correction-dialog header button { flex-shrink: 0; white-space: nowrap; }
 .comparison-cell button { max-height: 7em; overflow-y: auto; width: 100%; }
 .correction-dialog .workshop-muted { color: #526457; }
+
+.excel-badge { display:inline-block; font-size:12px; font-weight:700; color:#68451e; background:#fff0d6; border-radius:5px; padding:2px 7px; margin-right:6px; justify-self:start }
+#EvidenceLabel { min-width:0 }
+#EvidenceLabel[hidden] { display:none }
+#EvidenceFilter { max-width:100%; text-overflow:ellipsis }

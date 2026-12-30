@@ -36,7 +36,18 @@ try {
     for (const [key, relation] of Object.entries(person.rels || {})) person.rels[key] = Array.isArray(relation) ? relation.map(id => `racine:${id}`) : `racine:${relation}`
   }
   const people = new Map(dataset.map(person => [String(person.id), person]))
-  const casesForSource = () => store.cases().filter(item => item.people.some(id => people.has(id)))
+  const evidenceFilter = document.getElementById("EvidenceFilter")
+  if (source === "racine") document.getElementById("EvidenceLabel").hidden = true
+  else if (["excel", "p0"].includes(params.get("evidence"))) evidenceFilter.value = params.get("evidence")
+  function includesEvidence(item) {
+    if (evidenceFilter.value === "p0") return item.priority === "P0"
+    if (evidenceFilter.value === "excel") return item.excel
+    if (evidenceFilter.value === "other") return !item.excel
+    return true
+  }
+  const rank = item => item.priority === "P0" ? -1 : item.severity === "prioritaire" ? 0 : 1
+  const casesForSource = () => store.cases().filter(item => item.people.some(id => people.has(id)) ||
+    (source === "montfort" && item.excel && !item.people.length)).sort((a, b) => rank(a) - rank(b))
   if (!people.has(selectedPerson)) selectedPerson = String(dataset[0]?.id || "")
   const filter = document.getElementById("PersonFilter"), search = document.getElementById("CaseSearch"), stateFilter = document.getElementById("CaseStatus")
   const sorted = dataset.slice().sort((a, b) => personName(a).localeCompare(personName(b), "fr"))
@@ -65,20 +76,29 @@ try {
     dirty = false; activeId = id
     const item = casesForSource().find(item => item.id === id)
     if (item?.people.some(id => people.has(id))) selectedPerson = item.people.find(id => people.has(id))
-    const url = new URL(location.href); url.searchParams.set("case", id); url.searchParams.set("person", selectedPerson); history.replaceState(null, "", url)
+    const url = new URL(location.href)
+    url.searchParams.set("case", id)
+    if (item.people.length) url.searchParams.set("person", selectedPerson)
+    else url.searchParams.delete("person")
+    url.searchParams.set("evidence", evidenceFilter.value)
+    history.replaceState(null, "", url)
     renderEditor(); renderList(); graph.update({center: true})
     if (matchMedia("(max-width: 850px)").matches) editor.scrollIntoView({block: "start"})
   }
-  function renderList() {
+  function visibleCases() {
     const tokens = normalizeSearch(search.value).split(/\s+/).filter(Boolean)
-    const cases = casesForSource().filter(item => (!filter.value || item.people.includes(filter.value)) &&
+    const cases = casesForSource().filter(item => includesEvidence(item) && (!filter.value || item.people.includes(filter.value)) &&
       (stateFilter.value === "all" || (stateFilter.value === "open" ? OPEN_STATUSES.has(item.status) : item.status === stateFilter.value)) &&
-      tokens.every(token => normalizeSearch(`${item.title} ${item.detail || ""} ${item.note} ${item.people.map(id => people.has(id) ? personName(people.get(id)) : id).join(" ")}`).includes(token)))
-      .sort((a, b) => (a.severity === "prioritaire" ? 0 : 1) - (b.severity === "prioritaire" ? 0 : 1))
+      tokens.every(token => normalizeSearch(`${item.title} ${item.sources?.map(s => [s.title, s.locator, s.excerpt].join(" ")).join(" ")} ${item.detail || ""} ${item.note} ${item.people.map(id => people.has(id) ? personName(people.get(id)) : id).join(" ")}`).includes(token)))
+    return cases
+  }
+  function renderList() {
+    const cases = visibleCases()
     list.replaceChildren()
     for (const item of cases) {
       const button = element("button", "", `case-item${item.id === activeId ? " is-active" : ""}`)
       button.type = "button"; button.dataset.caseId = item.id
+      if (item.excel) button.append(element("span", item.priority ? "Excel · P0" : "Excel", "excel-badge"))
       button.append(element("span", statusLabel(item.status), `case-state${OPEN_STATUSES.has(item.status) ? "" : " closed"}`), element("strong", caseTitle(item)), element("small", item.people.map(id => people.has(id) ? personName(people.get(id)) : `#${id}`).join(" · ")))
       button.addEventListener("click", () => choose(item.id)); list.append(button)
     }
@@ -89,6 +109,7 @@ try {
     const item = casesForSource().find(item => item.id === activeId)
     editor.replaceChildren()
     if (!item) {editor.append(element("h2", "Un journal pour chaque doute"), element("p", "Sélectionnez un dossier, ou créez une note sur une personne et proposez une fiche à comparer.")); return}
+    if (item.excel) editor.append(element("span", item.priority ? "Excel · P0" : "Excel", "excel-badge"))
     editor.append(element("span", statusLabel(item.status), "case-state"), element("h2", caseTitle(item)))
     const cards = element("div", "", "case-people")
     for (const id of item.people) {
@@ -136,7 +157,8 @@ try {
       }
       cards.append(card)
     }
-    editor.append(cards)
+    if (item.people.length) editor.append(cards)
+    else editor.append(element("p", "Aucune fiche reliée pour le moment. La décision et les notes restent disponibles.", "workshop-muted"))
     const evidence = element("div", "", "case-evidence")
     evidence.append(element("p", item.detail), element("p", item.action || "Noter les pièces consultées et la justification de votre décision."))
     if (item.correctionHistory) {
@@ -181,6 +203,7 @@ try {
     }
     const form = element("form")
     form.innerHTML = `<label class="case-form-label">Décision<select name="status"></select></label><label>Note de recherche — ce qui reste douteux, preuves et conclusion<textarea name="note" rows="6" maxlength="20000" placeholder="Cote et image consultées, différences observées, raisons du rapprochement ou du rejet…"></textarea></label><p class="workshop-muted">Le rapprochement retenu reste un lien de recherche en pointillé. Il ne fusionne pas les fiches et ne change pas les parents ou dates d’origine.</p><div class="case-save-row"><span class="case-saving"></span><button type="submit">Enregistrer la note et la décision</button></div>`
+    if (item.excel) form.querySelector(".workshop-muted").textContent = "Les flèches du classeur sont des indices. Enregistrer une décision ne crée ni personne ni lien familial."
     const decision = form.elements.status, note = form.elements.note
     for (const [value, title] of Object.entries(RESEARCH_STATUSES)) {
       if (["meme_personne", "distinctes"].includes(value) && (item.kind !== "identity" || item.people.length !== 2)) continue
@@ -204,6 +227,14 @@ try {
     })
     editor.append(form)
   }
+  evidenceFilter.addEventListener("change", () => {
+    const url = new URL(location.href)
+    url.searchParams.set("evidence", evidenceFilter.value)
+    history.replaceState(null, "", url)
+    const first = visibleCases()[0]
+    if (first && !dirty) choose(first.id)
+    else renderList()
+  })
   for (const input of [search, filter, stateFilter]) input.addEventListener("input", renderList)
   store.subscribe(() => {storageStatus(); renderList(); graph.update()})
   document.getElementById("ExportJournal").addEventListener("click", () => {
@@ -231,15 +262,13 @@ try {
     submit.disabled = true
     try {
       await store.save({id, title: newForm.elements.title.value, kind: other ? "identity" : "annotation", people: [first, other].filter(Boolean), status: "a_etudier", note: newForm.elements.note.value})
-      dialog.close(); newForm.reset(); filter.value = ""; stateFilter.value = "all"; search.value = ""; choose(id)
+      dialog.close(); newForm.reset(); evidenceFilter.value = "all"; filter.value = ""; stateFilter.value = "all"; search.value = ""; choose(id)
     } catch (error) {status.textContent = error.message; status.classList.add("has-error")}
     finally {submit.disabled = false}
   })
   newForm.elements.other.addEventListener("change", () => newForm.elements.other.setCustomValidity(""))
   window.addEventListener("beforeunload", event => {if (dirty) {event.preventDefault(); event.returnValue = ""}})
-  if (!activeId) activeId = casesForSource().find(item =>
-    OPEN_STATUSES.has(item.status) && (!filter.value || item.people.includes(filter.value)) && item.severity === "prioritaire"
-  )?.id || casesForSource().find(item => OPEN_STATUSES.has(item.status) && (!filter.value || item.people.includes(filter.value)))?.id
+  if (!activeId) activeId = visibleCases()[0]?.id
   const initialCase = casesForSource().find(item => item.id === activeId)
   if (initialCase && !initialCase.people.includes(selectedPerson)) {
     selectedPerson = initialCase.people.find(id => people.has(id)) || selectedPerson
